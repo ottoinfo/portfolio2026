@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import { ReactNode } from "react";
 import LineBreak from "@/components/LineBreak";
 import AppThemeProvider from "@/styles/muiTheme/index";
+import ThemeToggle from "@/components/ThemeToggle";
 import "@/styles/globals.css";
 
 const poppins = Poppins({
@@ -32,6 +33,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={poppins.className}>
         <AppThemeProvider>
+          <ThemeToggle />
           {header}
           <LineBreak />
           <main className="flex flex-col min-h-screen">
