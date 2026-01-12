@@ -165,6 +165,15 @@ export default function TimelineChart({
     });
   }, [points, selectedTags]);
 
+  // Generate ticks every 10 years for X-axis
+  const yearTicks = useMemo(() => {
+    const ticks = [];
+    for (let year = startYear; year <= endYear; year += 10) {
+      ticks.push(year);
+    }
+    return ticks;
+  }, [startYear, endYear]);
+
   // Transform data for Timeline-style chart
   // Position all points on the same row (same Y position)
   // Use whole number years for X position
@@ -429,7 +438,7 @@ export default function TimelineChart({
                 domain={[startYear, endYear]}
                 stroke={colors.grey[600]}
                 tick={{ fill: colors.grey[600], fontSize: 11 }}
-                ticks={Array.from({ length: endYear - startYear + 1 }, (_, i) => startYear + i)}
+                ticks={yearTicks}
                 allowDecimals={false}
                 label={{
                   value: 'Year',
@@ -579,7 +588,7 @@ export default function TimelineChart({
               domain={[startYear, endYear]}
               stroke={colors.grey[600]}
               tick={{ fill: colors.grey[600], fontSize: 11 }}
-              ticks={Array.from({ length: endYear - startYear + 1 }, (_, i) => startYear + i)}
+              ticks={yearTicks}
               allowDecimals={false}
               label={{
                 value: 'Year',
@@ -598,7 +607,10 @@ export default function TimelineChart({
               axisLine={false}
               hide={true}
             />
-            <Tooltip content={(props) => <CustomTooltip {...props} />} cursor={{ strokeDasharray: '3 3' }} />
+            <Tooltip
+              content={(props) => <CustomTooltip {...props} />}
+              cursor={{ strokeDasharray: '3 3' }}
+            />
 
             {/* Add vertical reference lines for each year */}
             {Array.from({ length: endYear - startYear + 1 }, (_, i) => {

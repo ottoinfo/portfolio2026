@@ -22,5 +22,11 @@
     @apply h-full overflow-x-hidden;
   }
 
+  /* Override Recharts tooltip animations to fade in instead of slide */
+  .recharts-tooltip-wrapper {
+    transition: opacity 1s ease-in-out !important;
+    will-change: opacity;
+  }
+
 }
 
