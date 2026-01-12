@@ -1,0 +1,58 @@
+[
+  {
+    "companyName": "Globe/Dwindle Distribution",
+    "startYear": 2007,
+    "startMonth": 2,
+    "endYear": 2009,
+    "endMonth": 7,
+    "role": "Web Designer"
+  },
+  {
+    "companyName": "TreatFeed",
+    "startYear": 2010,
+    "startMonth": 4,
+    "endYear": 2011,
+    "endMonth": 4,
+    "role": "Junior Developer"
+  },
+  {
+    "companyName": "Chicos FAS Inc.",
+    "startYear": 2011,
+    "startMonth": 4,
+    "endYear": 2012,
+    "endMonth": 5,
+    "role": "Web Engineer"
+  },
+  {
+    "companyName": "Hyfn",
+    "startYear": 2012,
+    "startMonth": 4,
+    "endYear": 2016,
+    "endMonth": 8,
+    "role": "Web Developer"
+  },
+  {
+    "companyName": "WireDrive",
+    "startYear": 2016,
+    "startMonth": 12,
+    "endYear": 2017,
+    "endMonth": 8,
+    "role": "Senior Frontend Developer"
+  },
+  {
+    "companyName": "Saatchi Art",
+    "startYear": 2017,
+    "startMonth": 8,
+    "endYear": 2025,
+    "endMonth": 6,
+    "role": "Lead / Senior Frontend Engineer"
+  },
+  {
+    "companyName": "Instil",
+    "startYear": 2025,
+    "startMonth": 7,
+    "endYear": 2026,
+    "endMonth": 1,
+    "role": "Senior UI Engineer"
+  }
+]

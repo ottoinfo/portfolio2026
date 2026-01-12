@@ -1,14 +1,14 @@
 'use client';
 
+import ExpandLessIcon from '@mui/icons-material/ExpandLess';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import {
   Box,
   Chip,
   Typography,
-  FormControl,
-  InputLabel,
-  Select,
-  MenuItem,
-  SelectChangeEvent,
+  Button,
+  Tooltip as MuiTooltip,
+  Collapse,
 } from '@mui/material';
 import classnames from 'classnames';
 import { useState, useMemo } from 'react';
@@ -22,6 +22,9 @@ import {
   Legend,
   ResponsiveContainer,
   ReferenceLine,
+  ComposedChart,
+  Area,
+  Bar,
 } from 'recharts';
 import { TimelinePoint } from '@/components/Timeline';
 import colors from '@/styles/muiTheme/colors';
@@ -30,17 +33,31 @@ export type TimelineChartPoint = TimelinePoint & {
   tags?: string[];
 };
 
+export type CompanyEmployment = {
+  companyName: string;
+  startYear: number;
+  startMonth?: number;
+  endYear?: number;
+  endMonth?: number;
+  role?: string;
+  color?: string;
+};
+
 type TimelineChartProps = {
   startYear: number;
   endYear: number;
   points: TimelineChartPoint[];
+  companies?: CompanyEmployment[];
   className?: string;
 };
 
 // Custom tooltip component (defined outside to avoid recreation)
-const CustomTooltip = ({ active, payload }: { active?: boolean; payload?: Array<{ payload: { point: TimelineChartPoint } }> }) => {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const CustomTooltip = (props: { active?: boolean; payload?: readonly any[] }) => {
+  const { active, payload } = props;
   if (active && payload && payload.length) {
-    const data = payload[0].payload;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const data = (payload[0] as any).payload;
     const point = data.point as TimelineChartPoint;
 
     if (!point) return <></>;
@@ -95,7 +112,6 @@ const CustomTooltip = ({ active, payload }: { active?: boolean; payload?: Array<
   return <></>;
 };
 
-CustomTooltip.displayName = 'CustomTooltip';
 
 // Helper function to format date as MM/YYYY
 const formatDate = (year: number, month?: number): string => {
@@ -109,10 +125,11 @@ export default function TimelineChart({
   startYear,
   endYear,
   points,
+  companies = [],
   className,
 }: TimelineChartProps) {
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+  const [tagFilterOpen, setTagFilterOpen] = useState<boolean>(false);
 
   // Extract all unique tags from points
   const allTags = useMemo(() => {
@@ -134,7 +151,7 @@ export default function TimelineChart({
     return Array.from(categorySet).sort();
   }, [points]);
 
-  // Filter points based on selected tags and categories
+  // Filter points based on selected tags
   const filteredPoints = useMemo(() => {
     return points.filter((point) => {
       // Filter by tags
@@ -145,16 +162,9 @@ export default function TimelineChart({
         if (!hasSelectedTag) return false;
       }
 
-      // Filter by categories
-      if (selectedCategories.length > 0) {
-        if (!point.category || !selectedCategories.includes(point.category)) {
-          return false;
-        }
-      }
-
       return true;
     });
-  }, [points, selectedTags, selectedCategories]);
+  }, [points, selectedTags]);
 
   // Transform data for Timeline-style chart
   // Position all points on the same row (same Y position)
@@ -213,96 +223,175 @@ export default function TimelineChart({
     );
   };
 
-  // Handle category selection
-  const handleCategoryChange = (event: SelectChangeEvent<string[]>) => {
-    const value = event.target.value;
-    setSelectedCategories(typeof value === 'string' ? [value] : value);
+
+  // Transform company data for filled chart - sorted by start date, arranged in 2 rows
+  const companyChartData = useMemo(() => {
+    // Sort companies by start date
+    const sortedCompanies = [...companies].sort((a, b) => {
+      const aStart = a.startYear + (a.startMonth ? a.startMonth / 12 : 0);
+      const bStart = b.startYear + (b.startMonth ? b.startMonth / 12 : 0);
+      return aStart - bStart;
+    });
+
+    // Create data points - arrange in 2 rows (lanes 1 and 2)
+    const companyData: Array<{
+      companyName: string;
+      start: number;
+      end: number;
+      lane: number;
+      company: CompanyEmployment;
+    }> = sortedCompanies.map((company, index) => {
+      const start = company.startYear + (company.startMonth ? company.startMonth / 12 : 0);
+      const end = company.endYear
+        ? company.endYear + (company.endMonth ? company.endMonth / 12 : 0)
+        : endYear + 1;
+
+      // Alternate between row 1 and row 2 (lanes 1 and 2)
+      const lane = (index % 2) + 1;
+
+      return {
+        companyName: company.companyName,
+        start,
+        end,
+        lane,
+        company,
+      };
+    });
+
+    return companyData;
+  }, [companies, startYear, endYear]);
+
+  // Company colors
+  const companyColors = [
+    colors.purple[400],
+    colors.teal[300],
+    colors.blue[300],
+    colors.orange[400],
+    colors.green[300],
+    colors.red[300],
+  ];
+
+  // Custom tooltip for company chart
+  const CompanyTooltip = ({ active, payload }: { active?: boolean; payload?: Array<{ payload: { year: number } }> }) => {
+    if (active && payload && payload.length) {
+      const data = payload[0].payload;
+      const year = data.year;
+      const activeCompanies = companies.filter((company) => {
+        const start = company.startYear + (company.startMonth ? company.startMonth / 12 : 0);
+        const end = company.endYear
+          ? company.endYear + (company.endMonth ? company.endMonth / 12 : 0)
+          : endYear + 1;
+        return year >= Math.floor(start) && year < Math.ceil(end);
+      });
+
+      if (activeCompanies.length === 0) return <></>;
+
+      return (
+        <Box
+          sx={{
+            backgroundColor: colors.black,
+            color: colors.white,
+            padding: '12px',
+            borderRadius: '8px',
+            boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
+          }}
+        >
+          <Typography variant="body2" className="font-semibold mb-2">
+            Year: {year}
+          </Typography>
+          {activeCompanies.map((company, idx) => (
+            <Box key={idx} className="mb-2">
+              <Typography variant="body2" className="font-semibold">
+                {company.companyName}
+              </Typography>
+              {company.role && (
+                <Typography variant="body2" className="text-xs mt-1">
+                  {company.role}
+                </Typography>
+              )}
+              <Typography variant="body2" className="text-xs mt-1">
+                {formatDate(company.startYear, company.startMonth)} -{' '}
+                {company.endYear
+                  ? formatDate(company.endYear, company.endMonth)
+                  : 'Present'}
+              </Typography>
+            </Box>
+          ))}
+        </Box>
+      );
+    }
+    return <></>;
   };
+
 
   return (
     <Box className={classnames('relative w-full', className)}>
       {/* Filter Controls */}
       <Box className="mb-6 space-y-4">
-        {/* Category Filter */}
-        <FormControl fullWidth size="small">
-          <InputLabel>Filter by Category</InputLabel>
-          <Select
-            multiple
-            value={selectedCategories}
-            onChange={handleCategoryChange}
-            label="Filter by Category"
-            renderValue={(selected) => (
-              <Box className="flex flex-wrap gap-1">
-                {selected.map((value) => (
+        {/* Tag Filter - Collapsible */}
+        {allTags.length > 0 && (
+          <Box>
+            <MuiTooltip
+              title="Click to filter timeline points by tags. Select one or more tags to see only matching points."
+              arrow
+            >
+              <Button
+                onClick={() => setTagFilterOpen(!tagFilterOpen)}
+                endIcon={tagFilterOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+                sx={{
+                  textTransform: 'none',
+                  color: colors.grey[700],
+                  '&:hover': {
+                    backgroundColor: colors.grey[100],
+                  },
+                }}
+              >
+                <Typography variant="body2" className="font-semibold">
+                  Filter by Tags {selectedTags.length > 0 && `(${selectedTags.length} selected)`}
+                </Typography>
+              </Button>
+            </MuiTooltip>
+            <Collapse in={tagFilterOpen}>
+              <Box className="mt-2 flex flex-wrap gap-2">
+                {allTags.map((tag) => (
                   <Chip
-                    key={value}
-                    label={value}
-                    size="small"
+                    key={tag}
+                    label={tag}
+                    onClick={() => handleTagToggle(tag)}
+                    color={selectedTags.includes(tag) ? 'primary' : 'default'}
                     sx={{
-                      height: '24px',
-                      fontSize: '11px',
-                      backgroundColor: getCategoryColor(value),
-                      color: colors.white,
+                      cursor: 'pointer',
+                      backgroundColor: selectedTags.includes(tag)
+                        ? colors.purple[600]
+                        : colors.grey[200],
+                      color: selectedTags.includes(tag)
+                        ? colors.white
+                        : colors.black,
+                      '&:hover': {
+                        backgroundColor: selectedTags.includes(tag)
+                          ? colors.purple[700]
+                          : colors.grey[300],
+                      },
                     }}
                   />
                 ))}
               </Box>
-            )}
-          >
-            {allCategories.map((category) => (
-              <MenuItem key={category} value={category}>
-                {category}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-
-        {/* Tag Filter */}
-        {allTags.length > 0 && (
-          <Box>
-            <Typography variant="body2" className="mb-2 font-semibold">
-              Filter by Tags:
-            </Typography>
-            <Box className="flex flex-wrap gap-2">
-              {allTags.map((tag) => (
-                <Chip
-                  key={tag}
-                  label={tag}
-                  onClick={() => handleTagToggle(tag)}
-                  color={selectedTags.includes(tag) ? 'primary' : 'default'}
-                  sx={{
-                    cursor: 'pointer',
-                    backgroundColor: selectedTags.includes(tag)
-                      ? colors.purple[600]
-                      : colors.grey[200],
-                    color: selectedTags.includes(tag)
-                      ? colors.white
-                      : colors.black,
-                    '&:hover': {
-                      backgroundColor: selectedTags.includes(tag)
-                        ? colors.purple[700]
-                        : colors.grey[300],
-                    },
-                  }}
-                />
-              ))}
-            </Box>
+            </Collapse>
           </Box>
         )}
 
         {/* Active Filters Summary */}
-        {(selectedTags.length > 0 || selectedCategories.length > 0) && (
+        {selectedTags.length > 0 && (
           <Box className="flex items-center gap-2">
             <Typography variant="body2" className="text-sm">
               Showing {filteredPoints.length} of {points.length} points
             </Typography>
-            {(selectedTags.length > 0 || selectedCategories.length > 0) && (
+            {selectedTags.length > 0 && (
               <Chip
                 label="Clear Filters"
                 size="small"
                 onClick={() => {
                   setSelectedTags([]);
-                  setSelectedCategories([]);
                 }}
                 sx={{
                   cursor: 'pointer',
@@ -317,6 +406,157 @@ export default function TimelineChart({
           </Box>
         )}
       </Box>
+
+      {/* Company Employment Chart */}
+      {companies.length > 0 && (
+        <Box className="w-full mb-8" sx={{ minHeight: '100px', height: '200px' }}>
+          <Typography variant="h6" className="mb-4 font-semibold">
+            Employment History
+          </Typography>
+          <ResponsiveContainer width="100%" height="100%">
+            <ScatterChart
+              margin={{ top: 20, right: 30, left: 20, bottom: 40 }}
+            >
+              <CartesianGrid
+                strokeDasharray="3 3"
+                stroke={colors.grey[300]}
+                opacity={0.3}
+                vertical={true}
+                horizontal={false}
+              />
+              <XAxis
+                type="number"
+                dataKey="x"
+                domain={[startYear, endYear]}
+                stroke={colors.grey[600]}
+                tick={{ fill: colors.grey[600], fontSize: 11 }}
+                ticks={Array.from({ length: endYear - startYear + 1 }, (_, i) => startYear + i)}
+                allowDecimals={false}
+                label={{
+                  value: 'Year',
+                  position: 'insideBottom',
+                  offset: -10,
+                  fill: colors.grey[600],
+                  style: { fontSize: 12 },
+                }}
+              />
+              <YAxis
+                type="number"
+                dataKey="y"
+                domain={[0.5, 2.5]}
+                stroke={colors.grey[600]}
+                tick={false}
+                axisLine={false}
+                hide={true}
+              />
+              <Tooltip
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                content={(props: { active?: boolean; payload?: readonly any[] }) => {
+                  const { active, payload } = props;
+                  if (active && payload && payload.length) {
+                    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                    const data = (payload[0] as any).payload;
+                    const company = data.company as CompanyEmployment;
+
+                    if (!company) return <></>;
+
+                    return (
+                      <Box
+                        sx={{
+                          backgroundColor: colors.black,
+                          color: colors.white,
+                          padding: '12px',
+                          borderRadius: '8px',
+                          boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
+                        }}
+                      >
+                        <Typography variant="body2" className="font-semibold mb-2">
+                          {company.companyName}
+                        </Typography>
+                        {company.role && (
+                          <Typography variant="body2" className="text-xs mb-2">
+                            {company.role}
+                          </Typography>
+                        )}
+                        <Typography variant="body2" className="text-xs">
+                          {formatDate(company.startYear, company.startMonth)} -{' '}
+                          {company.endYear
+                            ? formatDate(company.endYear, company.endMonth)
+                            : 'Present'}
+                        </Typography>
+                      </Box>
+                    );
+                  }
+                  return <></>;
+                }}
+              />
+
+              {/* Render employment bars for each company using custom shapes */}
+              {companyChartData.map((item, index) => {
+                const companyColor = item.company.color || companyColors[index % companyColors.length];
+
+                return (
+                  <Scatter
+                    key={item.companyName}
+                    name={item.companyName}
+                    data={[{
+                      x: item.start,
+                      y: item.lane,
+                      company: item.company,
+                      start: item.start,
+                      end: item.end,
+                      width: item.end - item.start,
+                    }]}
+                    fill={companyColor}
+                    shape={(props: { cx?: number; cy?: number; payload?: { company: CompanyEmployment; start: number; end: number; width: number }; xAxis?: { scale?: (value: number) => number; width?: number }; yAxis?: unknown }) => {
+                      const { cx, cy, payload, xAxis, yAxis } = props;
+                      if (!cx || !cy || !payload) return <g />;
+
+                      // Calculate bar dimensions
+                      const startX = cx;
+                      const endX = xAxis?.scale ? xAxis.scale(payload.end) : cx + (payload.width * 50);
+                      const barWidth = Math.max(endX - startX, 30); // Minimum width
+                      const barHeight = 35;
+                      const barY = cy - barHeight / 2;
+
+                      return (
+                        <g>
+                          <rect
+                            x={startX}
+                            y={barY}
+                            width={barWidth}
+                            height={barHeight}
+                            fill={companyColor}
+                            fillOpacity={0.8}
+                            stroke={colors.white}
+                            strokeWidth={2}
+                            rx={4}
+                            style={{ cursor: 'pointer' }}
+                          />
+                          {barWidth > 60 && (
+                            <text
+                              x={startX + barWidth / 2}
+                              y={cy}
+                              textAnchor="middle"
+                              dominantBaseline="middle"
+                              fill={colors.white}
+                              fontSize="10"
+                              fontWeight="500"
+                              style={{ pointerEvents: 'none' }}
+                            >
+                              {payload.company.companyName}
+                            </text>
+                          )}
+                        </g>
+                      );
+                    }}
+                  />
+                );
+              })}
+            </ScatterChart>
+          </ResponsiveContainer>
+        </Box>
+      )}
 
       {/* Timeline Chart */}
       <Box className="w-full" sx={{ minHeight: '100px', height: '250px' }}>
@@ -337,10 +577,10 @@ export default function TimelineChart({
             <XAxis
               type="number"
               dataKey="x"
-              domain={[startYear - 0.5, endYear + 0.5]}
+              domain={[startYear, endYear]}
               stroke={colors.grey[600]}
               tick={{ fill: colors.grey[600], fontSize: 11 }}
-              tickCount={endYear - startYear + 1}
+              ticks={Array.from({ length: endYear - startYear + 1 }, (_, i) => startYear + i)}
               allowDecimals={false}
               label={{
                 value: 'Year',
@@ -359,7 +599,7 @@ export default function TimelineChart({
               axisLine={false}
               hide={true}
             />
-            <Tooltip content={<CustomTooltip />} cursor={{ strokeDasharray: '3 3' }} />
+            <Tooltip content={(props) => <CustomTooltip {...props} />} cursor={{ strokeDasharray: '3 3' }} />
             <Legend
               wrapperStyle={{ paddingTop: '20px' }}
               iconType="circle"

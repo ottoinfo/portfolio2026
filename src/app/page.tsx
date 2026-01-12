@@ -2,8 +2,8 @@ import { Typography } from "@mui/material";
 import LineBreak from "@/components/LineBreak";
 import Section from "@/components/Section";
 import Timeline, { TimelinePoint } from "@/components/Timeline";
-import TimelineChart, { TimelineChartPoint } from "@/components/TimelineChart";
-import timelineData from "@/constants/timeline.json";
+import TimelineChart, { TimelineChartPoint, CompanyEmployment } from "@/components/TimelineChart";
+import { timelineData, workData as companiesData } from "@/constants";
 
 export default function Home() {
   return (
@@ -74,6 +74,7 @@ export default function Home() {
           startYear={2006}
           endYear={2026}
           points={timelineData as TimelineChartPoint[]}
+          companies={companiesData as CompanyEmployment[]}
         />
       </Section>
 
