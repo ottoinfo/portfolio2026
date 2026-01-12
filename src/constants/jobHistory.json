@@ -1,0 +1,138 @@
+[
+  {
+    "company": "Freelance",
+    "companyType": "Portfolio & Freelance Work",
+    "title": "Web Designer/Developer",
+    "description": "Freelance web designer and developer. I have worked with a variety of clients to create websites and applications.",
+    "ide": [],
+    "work": [],
+    "milestone": [],
+    "skill": [],
+    "technology": [],
+    "yearStarted": 2006,
+    "monthStarted": 1,
+    "yearEnded": 2011,
+    "monthEnded": 4
+  },
+  {
+    "company": "Globe/Dwindle Distribution",
+    "companyType": "Action Sports",
+    "title": "Web Designer/Developer",
+    "description": "Globe is a manufacturer of skate/surf footwear and apparel. Dwindle is the largest skateboarding manufacturer and distributor. As an in-house web designer and developer, I designed and maintained 7+ brands while collaborating with art directors, brand managers, and marketing teams. Responsibilities included database maintenance, site updates, email blasts, video conversion, and production art. Built a B2B E-Catalog System in Flash/AS3 with database integration to live inventory that is currently in use by over 3,000 retailers and distributors worldwide.",
+    "ide": [],
+    "work": [],
+    "milestone": [],
+    "skill": [
+      { "title": "B2B Ordering System", "description": "I led the development of the session management system, a web-based application that allows users to manage their sessions and track their progress." }
+    ],
+    "technology": ["Email Marketing", "Flash", "AS3", "MySQL", "PHP", "HTML", "CSS", "JavaScript"],
+    "yearStarted": 2007,
+    "monthStarted": 2,
+    "yearEnded": 2009,
+    "monthEnded": 7
+  },
+  {
+    "company": "TreatFeed",
+    "companyType": "E-Commerce / Digital Marketing",
+    "title": "Junior Developer",
+    "description": "Created an innovative loyalty and rewards platform leveraging social networks with gamification mechanics. Collaborated with co-founders to develop marketing strategy, brand voice, and creative style guides, which led to a $5.4M venture capital investment.",
+    "ide": [],
+    "work": [],
+    "milestone": [],
+    "skill": [],
+    "technology": ["PHP", "MySQL", "HTML", "CSS", "JavaScript", "Flash", "Flex", "Smarty Templates"],
+    "yearStarted": 2010,
+    "monthStarted": 4,
+    "yearEnded": 2011,
+    "monthEnded": 4
+  },
+  {
+    "company": "Chicos FAS Inc.",
+    "companyType": "Corporate Retail & Digital Marketing",
+    "title": "Web Engineer",
+    "description": "Help to manage the social media endeavors for three brands: Chico's, Soma Intimates, & White House | Black Market. I build out custom facebook applications and micro sites.",
+    "ide": [],
+    "work": [],
+    "milestone": [
+      { "title": "IT Audits", "description": "I led the development of the session management system, a web-based application that allows users to manage their sessions and track their progress." }
+    ],
+    "skill": [],
+    "technology": ["Facebook", "Google+","Social Media", "PHP", "MySQL", "HTML", "CSS", "JavaScript"],
+    "yearStarted": 2011,
+    "monthStarted": 4,
+    "yearEnded": 2012,
+    "monthEnded": 5
+  },
+  {
+    "company": "Hyfn",
+    "companyType": "Design Agency & Digital Marketing",
+    "title": "Web Developer",
+    "description": "",
+    "ide": [],
+    "work": [],
+    "milestone": [{
+      { "title": "Levis Lookbook", "description": "Parallax design for the Levis Lookbook website with interactive videos. Backwards compatibility for IE8 and IE9." },
+      { "title": "Facebook Ads", "description": "I led the development of the session management system, a web-based application that allows users to manage their sessions and track their progress." }
+      { "title": "Backbone to React Migration", "description": "I led the development of the session management system, a web-based application that allows users to manage their sessions and track their progress." }
+    }],
+    "skill": [],
+    "technology": ["Backbone.js", "React", "Ruby on Rails", "Sinatra", "PostgreSQL", "HTML", "CSS", "JavaScript"],
+    "yearStarted": 2012,
+    "monthStarted": 4,
+    "yearEnded": 2016,
+    "monthEnded": 8
+  },
+  {
+    "company": "WireDrive",
+    "companyType": "Media Management & Collaboration Platform",
+    "title": "Senior Frontend Developer",
+    "description": "WireDrive is a media management and collaboration platform for agencies and production houses. Led the migration of the presentation layer from an Ember.js application to a React application using Webpack, Redux, Redux-Saga, and Immutable.js. The system enabled secure authentication, commenting, approval workflows, and asset downloads. Also developed an Electron desktop application for messaging and project tracking.",
+    "ide": [],
+    "work": [],
+    "milestone": [],
+    "skill": [],
+    "technology": ["React", "Redux", "Redux-Saga", "Immutable.js", "Ember.js", "Electron"],
+    "yearStarted": 2016,
+    "monthStarted": 12,
+    "yearEnded": 2017,
+    "monthEnded": 8
+  },
+  {
+    "company": "Saatchi Art",
+    "companyType": "E-Commerce & Online Art Gallery",
+    "title": "Lead / Senior Frontend Engineer",
+    "description": "Saatchi Art Group is a Los Angeles-based e-commerce platform and online art gallery. Saatchi Art is an art platform that aims to help new artists enter the global art market. It is composed of the Saatchi Art online marketplace,",
+    "ide": ["Slack", "Slack", "Jira", "Confluence", "Slack", "Zoom", "Sentry", "AWS", "Docker", "Kubernetes", "Helm", "Jenkins", "CircleCI", "GitHub", "GitLab"],
+    "work": [],
+    "milestone": [
+      { "title": "LG TV Application", "description": "I led the development of the LG TV application, a web-based application that allows users to browse and purchase art from the Saatchi Art platform." },
+      { "title": "NFT Marketplace", "description": "I led the development of the NFT marketplace, a web-based application that allows users to browse and purchase art from the Saatchi Art platform." },
+      { "title": "Embrace Next.JS", "description": "I led the development of the session management system, a web-based application that allows users to manage their sessions and track their progress." },
+      { "title": "Lead Frontend Engineering Team", "description": "I led the development of the session management system, a web-based application that allows users to manage their sessions and track their progress." },
+      { "title": "Lighthouse & ADA Compliance", "description": "I led the development of the session management system, a web-based application that allows users to manage their sessions and track their progress." }
+    ],
+    "skill": [],
+    "technology": ["React", "Redux", "Next.js", "TypeScript", "Flow", "Styled Components", "Sass", "Node.js", "Express", "Redis", "Docker", "Webpack", "Stripe", "PayPal", "Wordpress"],
+    "yearStarted": 2017,
+    "monthStarted": 8,
+    "yearEnded": 2025,
+    "monthEnded": 6
+  },
+  {
+    "company": "Instil",
+    "companyType": "B2C E-Commerce",
+    "title": "Senior UI Engineer",
+    "description": "A modern platform empowering nonprofits to unlock their full potential.",
+    "ide": ["Cursor", "VS Code", "Figma", "Jira", "Confluence", "Slack", "Zoom", "Shortcut", "Netlify", "Datadog", "Sentry", "Python"],
+    "work": [],
+    "milestone": [
+      { "title": "Docker Local Development Environment", "description": "I led the development of the session management system, a web-based application that allows users to manage their sessions and track their progress." },
+    ],
+    "skill": [],
+    "technology": ["React", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Edge", "Relay", "GraphQL", "PostgreSQL"],
+    "yearStarted": 2025,
+    "monthStarted": 7,
+    "yearEnded": 2026,
+    "monthEnded": 1
+  }
+]

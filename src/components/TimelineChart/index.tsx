@@ -19,7 +19,6 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer,
   ReferenceLine,
   ComposedChart,
@@ -600,10 +599,6 @@ export default function TimelineChart({
               hide={true}
             />
             <Tooltip content={(props) => <CustomTooltip {...props} />} cursor={{ strokeDasharray: '3 3' }} />
-            <Legend
-              wrapperStyle={{ paddingTop: '20px' }}
-              iconType="circle"
-            />
 
             {/* Add vertical reference lines for each year */}
             {Array.from({ length: endYear - startYear + 1 }, (_, i) => {

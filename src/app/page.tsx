@@ -46,7 +46,7 @@ export default function Home() {
       </Section>
 
       <LineBreak />
-
+{/*
       <Section>
         <Typography variant="h5" className="mb-4 font-bold">
           History
@@ -61,11 +61,11 @@ export default function Home() {
         />
       </Section>
 
-      <LineBreak />
+      <LineBreak /> */}
 
       <Section>
         <Typography variant="h5" className="mb-4 font-bold">
-          Experience Timeline (Chart View)
+          Experience Timeline
         </Typography>
         <Typography variant="body1" className="mb-8 text-lg">
           Interactive chart view of my development journey. Filter by tags or categories to explore specific areas.
