@@ -1,9 +1,10 @@
 import { Typography } from "@mui/material";
+import IntegratedTimeline, { IntegratedTimelinePoint } from "@/components/IntegratedTimeline";
 import LineBreak from "@/components/LineBreak";
 import Section from "@/components/Section";
 import Timeline, { TimelinePoint } from "@/components/Timeline";
 import TimelineChart, { TimelineChartPoint, CompanyEmployment } from "@/components/TimelineChart";
-import { timelineData, workData as companiesData } from "@/constants";
+import { timelineData, workData as companiesData, jobHistoryData } from "@/constants";
 
 export default function Home() {
   return (
@@ -63,7 +64,7 @@ export default function Home() {
 
       <LineBreak /> */}
 
-      <Section>
+      {/* <Section>
         <Typography variant="h5" className="mb-4 font-bold">
           Experience Timeline
         </Typography>
@@ -78,7 +79,22 @@ export default function Home() {
         />
       </Section>
 
-      <LineBreak />
+      <LineBreak /> */}
+
+      <Section>
+        <Typography variant="h5" className="mb-4 font-bold">
+          Integrated Timeline
+        </Typography>
+        <Typography variant="body1" className="mb-8 text-lg">
+          Combined timeline view showing work experiences and key milestones.
+        </Typography>
+        <IntegratedTimeline
+          startYear={2006}
+          endYear={2026}
+          points={timelineData as IntegratedTimelinePoint[]}
+          companies={jobHistoryData as CompanyEmployment[]}
+        />
+      </Section>
 
       <LineBreak />
 
