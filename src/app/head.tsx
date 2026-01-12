@@ -1,0 +1,36 @@
+export default function Head() {
+  return (
+    <>
+      <link
+        rel="apple-touch-icon"
+        sizes="76x76"
+        href="/_static/favicons/apple-touch-icon.png"
+      />
+      <link
+        rel="icon"
+        type="image/png"
+        sizes="32x32"
+        href="/_static/favicons/favicon-32x32.png"
+      />
+      <link
+        rel="icon"
+        type="image/png"
+        sizes="16x16"
+        href="/_static/favicons/favicon-16x16.png"
+      />
+      <link rel="manifest" href="/_static/favicons/site.webmanifest" />
+      <meta
+        name="theme-color"
+        media="(prefers-color-scheme: light)"
+        content="#fff"
+      />
+      <meta
+        name="theme-color"
+        media="(prefers-color-scheme: dark)"
+        content="#000"
+      />
+      <meta content="width=device-width, initial-scale=1" name="viewport" />
+      <meta name="google-site-verification" content="otto" />
+    </>
+  );
+}

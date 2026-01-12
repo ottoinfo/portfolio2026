@@ -1,0 +1,173 @@
+---
+description: Comprehensive guide to best practices when developing with Material-UI/MUI, covering code organization, performance, security, testing, and common pitfalls. It focuses on creating maintainable, scalable, and performant React applications using MUI components.
+globs: *.tsx
+alwaysApply: false
+---
+
+# Material-UI/MUI Best Practices and Coding Standards
+
+This document outlines best practices and coding standards for developing React applications using Material-UI (MUI). Following these guidelines will help you create maintainable, scalable, performant, and secure applications.
+
+## 1. Code Organization and Structure
+
+### 1.1 Directory Structure Best Practices
+
+See [code-organization.mdc](mdc:.cursor/rules/code-organization.mdc) for how to structure React components.
+
+### 1.2 Component Architecture
+
+-   **Avoid the usage of `<Box>` as much as possible:** Try to use an appropriate non-Box MUI component if possible. If not exist, using a regular HTML element. Only use `<Box>` if you need to use `sx`. This is considered an exception.
+-   **Presentational and Container Components:** Separate concerns by creating presentational (UI-focused) and container (data-fetching and state management) components.  Consider using hooks for simpler components.
+-   **Composition over Inheritance:** Favor component composition over inheritance to create flexible and reusable UI elements.
+-   **Controlled Components:** Use controlled components with explicit state management for better control and predictability.
+-   **Small Components:**  Create smaller, focused components that do one thing well.  This promotes reuse and testability.
+
+### 1.5 Code Splitting Strategies
+
+-   **Route-Based Splitting:** Use Next.js's `dynamic` and Suspense to split your application into smaller chunks that are loaded on demand based on the current route.
+-   **Component-Based Splitting:**  Lazy-load less critical components to reduce the initial bundle size. Useful for complex dialogs, or infrequently used features.
+-   **Library Splitting:** If certain libraries are used only in specific parts of your application, consider splitting them into separate chunks.
+
+## 2. Common Patterns and Anti-patterns
+
+### 2.1 Design Patterns Specific to Material-UI/MUI
+
+-   **Theming:** Use the `ThemeProvider` to customize the MUI theme globally. Define your color palette, typography, and other theme values in `theme.ts`. Use `createTheme` function to extend the default theme.
+-   **Styling with MUI components:** Use MUI components with the appropriate `variant` or `color` props before using Tailwind.
+-   **Styling with Tailwind:** Use Tailwind classes before using the `sx` prop. Avoid using Tailwind classes that set the text color or background color, and any font styles. Those should be handled by MUI components, such as `<Typography>` with the appropriate `variant` or `color` props.
+-   **Styling with `sx` prop:** Only use the `sx` prop when there is no MUI component or Tailwind class that can achieve what you need. Using `sx` should be an exception.
+-   **Grid System:** Leverage the `Grid` component for creating responsive layouts.
+-   **Hooks**: Use React hooks extensively for state management and side effects.  MUI components work seamlessly with hooks.
+
+### 2.2 Recommended Approaches for Common Tasks
+
+-   **Form Handling:** Use `TextField` components with proper validation and state management libraries like React Hook Form with Zod.
+-   **Data Display:** Use `Table`, `List`, and `Card` components to display data in a structured and visually appealing manner.
+-   **Navigation:** Use `AppBar`, `Drawer`, and `BottomNavigation` components for application navigation.
+-   **Notifications:** Implement notifications using the `Snackbar` component.
+-   **Dialogs/Modals**: Use the `Dialog` component to display modal content.
+
+### 2.3 Anti-patterns and Code Smells to Avoid
+
+-   **Inline Styles:** Avoid inline styles as they are difficult to maintain and do not support theming. Follow the guidelines in the "Design Patterns Specific to Material-UI/MUI" section of this rule.
+-   **Direct DOM Manipulation:** Avoid directly manipulating the DOM. Use React's state management and component lifecycle methods to update the UI.
+-   **Over-nesting Components:** Avoid deeply nested component structures as they can impact performance and readability.  Refactor into smaller, more focused components.
+-   **Mutating Theme Directly**:  Don't directly mutate the theme object. Use `createTheme` and `ThemeProvider` to apply changes.
+-   **Ignoring Accessibility:** Ensure your components are accessible by providing proper ARIA attributes and keyboard navigation support.
+
+### 2.4 State Management Best Practices
+
+-   **Local Component State:** Use `useState` and `useReducer` for managing component-specific state.
+-   **Global Application State:**  Use Context API for managing global application state.
+-   **Lifting State Up:** Lift state up to the nearest common ancestor component when multiple components need to share state.
+-   **Immutable Data:** Treat state as immutable and use immutable data structures to prevent unexpected side effects.
+
+### 2.5 Error Handling Patterns
+
+-   **Error Boundaries:** Use error boundaries to catch JavaScript errors in components and prevent the entire application from crashing.
+-   **Centralized Error Handling:** Implement a centralized error handling mechanism to log errors and display user-friendly error messages.
+-   **Try-Catch Blocks:** Use try-catch blocks to handle potential errors in asynchronous operations or API calls.
+-   **Defensive Programming**: Validate props, check for null/undefined values, and handle potential edge cases.
+
+## 3. Performance Considerations
+
+### 3.1 Optimization Techniques
+
+-   **Memoization:** Use `React.memo` to memoize functional components and prevent unnecessary re-renders.  Use `useMemo` and `useCallback` hooks to memoize expensive computations and function references.
+-   **Virtualization:** Use virtualization libraries like `react-window` or `react-virtualized` to efficiently render large lists or tables.
+-   **Debouncing and Throttling:** Use debouncing and throttling to limit the frequency of expensive operations like API calls or event handlers.
+-   **Code Splitting:** Implement code splitting to reduce the initial bundle size and improve load times.
+-   **Image Optimization:** Optimize images by compressing them and using appropriate formats (e.g., WebP).  Use lazy loading for images below the fold.
+-   **CDN**: Host static assets on a CDN.
+
+### 3.2 Memory Management
+
+-   **Avoid Memory Leaks:** Be mindful of memory leaks, especially in event listeners and subscriptions.  Clean up resources in the `useEffect` hook's cleanup function.
+-   **Garbage Collection:** Understand how JavaScript's garbage collection works and avoid creating unnecessary objects or closures that can lead to memory leaks.
+
+### 3.3 Rendering Optimization
+
+-   **Key Prop:**  Always provide a unique `key` prop when rendering lists of components. This helps React efficiently update the DOM.
+-   **Minimize DOM Updates:** Reduce the number of DOM updates by batching state updates and using techniques like requestAnimationFrame.
+
+### 3.4 Lazy Loading Strategies
+
+-   **`dynamic` and Suspense:** Use `next/dynamic` and `Suspense` to lazy load components and improve initial load times.
+-   **Intersection Observer API:**  Use the Intersection Observer API to lazy load components when they become visible in the viewport.
+
+## 4. Security Best Practices
+
+### 4.1 Common Vulnerabilities and How to Prevent Them
+
+-   **Cross-Site Scripting (XSS):** Sanitize user input to prevent XSS attacks.  Use libraries like DOMPurify to sanitize HTML.
+-   **Cross-Site Request Forgery (CSRF):** Implement CSRF protection by using anti-CSRF tokens.
+-   **SQL Injection:**  Use parameterized queries or ORMs to prevent SQL injection attacks.
+-   **Authentication and Authorization Issues:** Implement secure authentication and authorization mechanisms to protect sensitive data and resources.
+-   **Denial of Service (DoS):** Implement rate limiting and other security measures to prevent DoS attacks.
+
+### 4.2 Input Validation
+
+-   **Client-Side Validation:** Implement client-side validation to provide immediate feedback to the user.
+-   **Server-Side Validation:**  Always validate user input on the server-side to prevent malicious data from being stored in your database.
+-   **Sanitization:** Sanitize user input to remove or encode potentially harmful characters or code.
+
+## 5. Testing Approaches
+
+### 5.1 Unit Testing Strategies
+
+-   **Test Driven Development (TDD):** Consider using TDD to write tests before implementing the code.
+-   **Component Testing:** Unit test individual components in isolation to ensure they function correctly.
+-   **Mocking Dependencies:** Mock external dependencies like API calls or third-party libraries to isolate the component under test.
+-   **Test Coverage:** Aim for high test coverage to ensure that most of your code is tested.
+
+### 5.2 Integration Testing
+
+-   **Test Component Interactions:** Integration tests verify the interactions between different components.
+-   **Test Data Flow:** Test the flow of data between components to ensure that data is passed correctly.
+-   **Mock API Endpoints:** Mock API endpoints to simulate real-world scenarios.
+
+### 5.3 End-to-End Testing
+
+-   **Simulate User Interactions:** End-to-end tests simulate user interactions to verify that the application functions correctly from the user's perspective.
+-   **Test Critical User Flows:**  Focus on testing critical user flows like login, registration, and checkout.
+-   **Use Testing Frameworks:** Use testing Playwright to automate end-to-end tests.
+
+### 5.4 Test Organization
+
+-   **Colocate Tests with Components:** Place test files in the same directory as the component they test.
+-   **Use Descriptive Test Names:** Use descriptive test names to clearly indicate what the test is verifying.
+-   **Organize Tests by Feature:** Organize tests by feature to improve maintainability.
+
+### 5.5 Mocking and Stubbing
+
+-   **Mock API Calls:** Mock API calls to isolate components during testing.
+-   **Stub External Dependencies:** Stub external dependencies to control their behavior during testing.
+-   **Use Mocking Libraries:** Use mocking libraries like vitest to create mocks and stubs.
+
+## 6. Common Pitfalls and Gotchas
+
+### 6.1 Frequent Mistakes Developers Make
+
+-   **Not Using the ThemeProvider:** Neglecting to use the `ThemeProvider` for consistent styling.
+-   **Overriding Styles Incorrectly:**  Incorrectly overriding MUI component styles (e.g., using CSS specificity issues).
+-   **Ignoring Responsiveness:**  Failing to design responsive layouts using the `Grid` component.
+-   **Not Using the Latest Version:** Using older versions of MUI that may have known bugs or security vulnerabilities.
+-   **Over-reliance on `any` type in Typescript**: Not defining accurate types can lead to runtime errors.
+
+### 6.2 Edge Cases to Be Aware Of
+
+-   **Server-Side Rendering (SSR):**  MUI requires special configuration for SSR to prevent CSS hydration issues.
+-   **Accessibility (a11y):**  Ensure components are accessible by providing proper ARIA attributes and keyboard navigation support.
+-   **Browser Compatibility:** Test your application in different browsers to ensure compatibility.
+-   **Internationalization (i18n):**  Consider internationalization when designing your application.
+
+### 6.3 Version-Specific Issues
+
+-   **Breaking Changes:**  Be aware of breaking changes when upgrading MUI versions.  Refer to the migration guide for each version.
+-   **Deprecated Features:**  Avoid using deprecated features as they may be removed in future versions.
+
+### 6.4 Compatibility Concerns
+
+-   **React Version:**  Ensure that your MUI version is compatible with your React version.
+-   **Third-Party Libraries:**  Be aware of compatibility issues between MUI and other third-party libraries.
+

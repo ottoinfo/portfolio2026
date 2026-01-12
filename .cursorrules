@@ -1,0 +1,22 @@
+{
+  "rules": [
+    {
+      "name": "Use Vitest for unit tests",
+      "description": "All unit tests should use Vitest as the testing framework",
+      "pattern": "**/*.test.{ts,tsx}",
+      "message": "Unit tests should use Vitest. Please ensure you're importing from 'vitest' and using its testing utilities."
+    },
+    {
+      "name": "Playwright E2E tests must use .mts extension",
+      "description": "All Playwright E2E test files must use the .mts extension",
+      "pattern": "**/e2e/**/*.ts",
+      "message": "Playwright E2E test files should use .mts extension. Please rename this file to use .mts extension."
+    },
+    {
+      "name": "Playwright config must use .mts extension",
+      "description": "Playwright configuration files must use .mts extension",
+      "pattern": "playwright.config.ts",
+      "message": "Playwright configuration should use .mts extension. Please rename this file to playwright.config.mts."
+    }
+  ]
+} 

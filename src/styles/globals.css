@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@theme {
+  /* ...override MUI variables */
+  --container-xl: 1024px;
+}
+
+@layer base {
+
+  html {
+    @apply h-full;
+  }
+
+  body {
+    @apply h-full bg-white font-sans;
+  }
+
+  #root {
+    @apply h-full overflow-x-hidden;
+  }
+
+}
+

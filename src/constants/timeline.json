@@ -1,0 +1,100 @@
+[
+  {
+    "year": 2006,
+    "month": 6,
+    "title": "Graduated with BFA in Photography",
+    "description": "Created a portfolio website for my photography work",
+    "category": "education",
+    "level": 10,
+    "tags": ["HTML", "CSS", "Learning", "Self-Taught", "Flash", "ActionScript", "Photography"]
+  },
+  {
+    "year": 2007,
+    "month": 3,
+    "title": "First Freelance Projects",
+    "description": "Started taking on freelance web development work",
+    "category": "work",
+    "level": 20,
+    "tags": ["Freelance", "Client Work", "HTML", "CSS"]
+  },
+  {
+    "year": 2008,
+    "title": "Graduated with BFA in Photography",
+    "description": "Completed degree while continuing to build web skills",
+    "category": "milestone",
+    "level": 30,
+    "tags": ["Education", "Graduation", "Photography"]
+  },
+  {
+    "year": 2010,
+    "month": 9,
+    "title": "JavaScript & jQuery Mastery",
+    "description": "Deep dive into JavaScript and jQuery frameworks",
+    "category": "skill",
+    "level": 45,
+    "tags": ["JavaScript", "jQuery", "Frontend", "Frameworks"]
+  },
+  {
+    "year": 2012,
+    "month": 1,
+    "title": "First Full-Time Developer Role",
+    "description": "Landed first professional developer position",
+    "category": "work",
+    "level": 55,
+    "tags": ["Full-Time", "Professional", "Career", "JavaScript"]
+  },
+  {
+    "year": 2014,
+    "month": 6,
+    "title": "React & Modern Frontend",
+    "description": "Started working with React and modern JavaScript",
+    "category": "skill",
+    "level": 65,
+    "tags": ["React", "Frontend", "JavaScript", "Modern Stack"]
+  },
+  {
+    "year": 2017,
+    "month": 3,
+    "title": "Senior Developer",
+    "description": "Promoted to senior developer role",
+    "category": "milestone",
+    "level": 75,
+    "tags": ["Career", "Leadership", "Senior", "React"]
+  },
+  {
+    "year": 2020,
+    "month": 1,
+    "title": "Full-Stack Expertise",
+    "description": "Expanded into backend development and architecture",
+    "category": "skill",
+    "level": 85,
+    "tags": ["Full-Stack", "Backend", "Architecture", "Node.js", "API"]
+  },
+  {
+    "year": 2022,
+    "month": 9,
+    "title": "Lead Developer",
+    "description": "Took on leadership and mentoring responsibilities",
+    "category": "work",
+    "level": 90,
+    "tags": ["Leadership", "Mentoring", "Team Lead", "Full-Stack"]
+  },
+  {
+    "year": 2024,
+    "month": 6,
+    "title": "Next.js & Modern Stack",
+    "description": "Mastered Next.js, TypeScript, and modern tooling",
+    "category": "skill",
+    "level": 95,
+    "tags": ["Next.js", "TypeScript", "Modern Stack", "React", "SSR"]
+  },
+  {
+    "year": 2026,
+    "month": 1,
+    "title": "20 Years of Experience",
+    "description": "Two decades of continuous learning and growth",
+    "category": "milestone",
+    "level": 100,
+    "tags": ["Milestone", "Experience", "Career", "Growth"]
+  }
+]
