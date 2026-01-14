@@ -1,15 +1,17 @@
 "use client"
 
-import { ThemeProvider } from '@mui/material'
-import { ReactNode, createContext, useContext, useState, useMemo, useEffect } from 'react'
+import { ThemeProvider, CssBaseline } from '@mui/material'
+import { ReactNode, createContext, useContext, useState, useMemo } from 'react'
 import darkTheme from './darkTheme';
-import muiTheme from './theme';
+import horribleTheme from './horribleTheme';
+import lightTheme from './lightTheme';
+import minimalLightTheme from './minimalLightTheme';
 
-type ThemeMode = 'light' | 'dark';
+type ThemeMode = 'light' | 'dark' | 'horrible' | 'minimal';
 
 interface ThemeContextType {
   mode: ThemeMode;
-  toggleMode: () => void;
+  setThemeMode: (mode: ThemeMode) => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -31,7 +33,7 @@ export default function AppThemeProvider({
     // Initialize from localStorage if available (client-side only)
     if (typeof window !== 'undefined') {
       const savedMode = localStorage.getItem('themeMode') as ThemeMode | null;
-      if (savedMode === 'light' || savedMode === 'dark') {
+      if (savedMode === 'light' || savedMode === 'dark' || savedMode === 'horrible' || savedMode === 'minimal' || savedMode === 'lightTheme') {
         return savedMode;
       }
     }
@@ -39,18 +41,21 @@ export default function AppThemeProvider({
   });
 
   const theme = useMemo(() => {
-    return mode === 'dark' ? darkTheme : muiTheme;
+    if (mode === 'dark') return darkTheme;
+    if (mode === 'horrible') return horribleTheme;
+    if (mode === 'minimal') return minimalLightTheme;
+    return lightTheme;
   }, [mode]);
 
-  const toggleMode = () => {
-    const newMode = mode === 'light' ? 'dark' : 'light';
+  const setThemeMode = (newMode: ThemeMode) => {
     setMode(newMode);
     localStorage.setItem('themeMode', newMode);
   };
 
   return (
-    <ThemeContext.Provider value={{ mode, toggleMode }}>
+    <ThemeContext.Provider value={{ mode, setThemeMode }}>
       <ThemeProvider theme={theme}>
+        <CssBaseline />
         {children}
       </ThemeProvider>
     </ThemeContext.Provider>

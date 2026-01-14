@@ -1,26 +1,61 @@
 'use client';
 
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, useTheme, Button } from '@mui/material';
 import classnames from 'classnames';
 import { useState, useMemo } from 'react';
-import { TimelinePoint } from '@/components/Timeline';
-import { CompanyEmployment } from '@/components/TimelineChart';
-import colors from '@/styles/muiTheme/colors';
+import { jobHistoryData } from "@/constants";
+import { CompanyEmployment } from '@/types/company';
+import { TimelinePoint } from '@/types/timeline';
 
 export type IntegratedTimelinePoint = TimelinePoint & {
   tags?: string[];
 };
 
 type IntegratedTimelineProps = {
-  startYear: number;
-  endYear: number;
-  points: IntegratedTimelinePoint[];
-  companies?: CompanyEmployment[];
-  name?: string;
-  contactDetails?: string;
   className?: string;
+  endYear?: number;
   height?: number;
+  startYear?: number;
 };
+
+const START_YEAR = 2006;
+const END_YEAR = new Date().getFullYear();
+
+// TODO - Format
+const milestonePoints: IntegratedTimelinePoint[] = jobHistoryData.flatMap((job) => {
+  if (!job.milestone || job.milestone.length === 0) {
+    return [];
+  }
+
+  // For each milestone, create a timeline point
+  // Use milestone.year and milestone.month if provided, otherwise calculate based on job start
+  return job.milestone.map((milestone: IntegratedTimelinePoint, index: number) => {
+    // Use milestone.year and milestone.month if provided
+    if (milestone.year !== undefined && milestone.month !== undefined) {
+      return {
+        year: milestone.year,
+        month: milestone.month,
+        title: milestone.title,
+        description: milestone.description,
+        category: 'milestone' as const,
+      };
+    }
+
+    // Fallback: Calculate a month offset for multiple milestones (space them 3 months apart)
+    const monthOffset = index * 3;
+    const milestoneMonth = (job.startMonth || 1) + monthOffset;
+    const milestoneYear = job.startYear + Math.floor((milestoneMonth - 1) / 12);
+    const adjustedMonth = ((milestoneMonth - 1) % 12) + 1;
+
+    return {
+      year: milestoneYear,
+      month: adjustedMonth,
+      title: milestone.title,
+      description: milestone.description,
+      category: 'milestone' as const,
+    };
+  });
+});
 
 // Helper function to format date as MM/YYYY
 const formatDate = (year: number, month?: number): string => {
@@ -39,54 +74,66 @@ const calculateYearsWorked = (company: CompanyEmployment): number => {
   return Math.round((end - start) * 10) / 10; // Round to 1 decimal place
 };
 
-// Get color based on category
-const getCategoryColor = (category?: string): string => {
-  switch (category) {
-    case 'education':
-      return colors.teal[300];
-    case 'work':
-      return colors.purple[600];
-    case 'milestone':
-      return colors.orange[400];
-    case 'skill':
-      return colors.blue[300];
-    default:
-      return colors.purple[500];
-  }
-};
-
-// Company colors
-const companyColors = [
-  colors.blue[300],
-  colors.orange[400],
-  colors.red[300],
-  colors.green[300],
-  colors.teal[300],
-  colors.purple[400],
-];
-
-// Arrow segment colors (matching the image pattern)
-const arrowSegmentColors = [
-  colors.purple[600],
-  '#8B7355', // Brown/Taupe
-  colors.blue[400],
-  colors.red[400],
-  colors.orange[400],
-  colors.green[300],
-];
-
 export default function IntegratedTimeline({
-  startYear,
-  endYear,
-  points,
-  companies = [],
-  name,
-  contactDetails,
   className,
-  height = 600,
+  endYear = END_YEAR,
+  height = 200,
+  startYear = START_YEAR,
 }: IntegratedTimelineProps) {
+
+  const points = useMemo(() => {
+    return milestonePoints;
+  }, []);
+  const companies = useMemo(() => {
+    return jobHistoryData as CompanyEmployment[];
+  }, []);
+  const theme = useTheme();
   const [hoveredPoint, setHoveredPoint] = useState<number | null>(null);
   const [hoveredCompany, setHoveredCompany] = useState<number | null>(null);
+
+  // Get color based on category using theme colors
+  const getCategoryColor = (category?: string): string => {
+    // @ts-expect-error - tertiary is a custom palette property
+    const tertiary = theme.palette.tertiary?.main;
+    switch (category) {
+      case 'education':
+        return tertiary || theme.palette.info.main;
+      case 'work':
+        return theme.palette.primary.main;
+      case 'milestone':
+        return theme.palette.warning.main;
+      case 'skill':
+        return theme.palette.info.main;
+      default:
+        return theme.palette.primary.main;
+    }
+  };
+
+  // Company colors using theme palette
+  const companyColors = useMemo(() => {
+    // @ts-expect-error - tertiary is a custom palette property
+    const tertiary = theme.palette.tertiary?.main;
+    return [
+      theme.palette.info.main,
+      theme.palette.warning.main,
+      theme.palette.error.main,
+      theme.palette.success.main,
+      tertiary || theme.palette.info.main,
+      theme.palette.secondary.main,
+    ];
+  }, [theme.palette]);
+
+  // Breadcrumb segment colors using theme palette
+  const breadcrumbColors = useMemo(() => {
+    return [
+      theme.palette.primary.main,
+      theme.palette.secondary.main,
+      theme.palette.info.main,
+      theme.palette.error.main,
+      theme.palette.warning.main,
+      theme.palette.success.main,
+    ];
+  }, [theme.palette]);
 
   const totalYears = endYear - startYear + 1;
   const years = Array.from({ length: totalYears }, (_, i) => startYear + i);
@@ -149,62 +196,25 @@ export default function IntegratedTimeline({
     return lanes;
   }, [companies]);
 
-  const timelineHeight = 300;
-  const timelineCenterY = timelineHeight / 2;
-  const barHeight = 30;
-  const markerRadius = 6;
-  const yearLabelHeight = 45;
-  const arrowSegmentHeight = 35;
+  const timelineHeight = 150;
+  const timelineCenterY = timelineHeight - 50;
+  const barHeight = 28;
+  const markerRadius = 10;
+  const arrowSegmentHeight = 32;
 
   return (
     <Box
       className={classnames('relative w-full', className)}
       sx={{
         minHeight: `${height}px`,
+        userSelect: 'none',
       }}
     >
-      {/* Header Section */}
-      {(name || contactDetails) && (
-        <Box
-          sx={{
-            backgroundColor: colors.grey[700],
-            color: colors.white,
-            padding: '16px 24px',
-            borderRadius: '4px',
-            marginBottom: '16px',
-            maxWidth: '300px',
-          }}
-        >
-          {name && (
-            <Typography variant="h6" className="font-semibold">
-              {name}
-            </Typography>
-          )}
-          {contactDetails && (
-            <Typography variant="body2" sx={{ marginTop: '4px', fontSize: '14px' }}>
-              {contactDetails}
-            </Typography>
-          )}
-        </Box>
-      )}
-
-      {/* Work Experiences Title */}
-      <Box
-        sx={{
-          marginBottom: '16px',
-        }}
-      >
-        <Typography variant="h5" className="font-semibold">
-          Work Experiences
-        </Typography>
-      </Box>
-
       {/* Main Timeline Container */}
       <Box
-        sx={{
-          position: 'relative',
-          width: '100%',
-          height: `${timelineHeight + yearLabelHeight}px`,
+        className="relative w-full"
+         sx={{
+          height: `${timelineHeight}px`,
         }}
       >
         {/* Vertical grid lines for each year */}
@@ -213,15 +223,13 @@ export default function IntegratedTimeline({
           return (
             <Box
               key={`grid-${year}`}
+              className="absolute top-0 bottom-0 w-px"
               sx={{
-                position: 'absolute',
                 left: `${position}%`,
-                top: 0,
-                bottom: `${yearLabelHeight}px`,
-                width: '1px',
-                backgroundColor: colors.grey[300],
+                borderLeft: `1px dashed ${theme.palette.text.primary}`,
                 opacity: 0.3,
-                borderLeft: `1px dashed ${colors.grey[300]}`,
+                pointerEvents: 'none',
+                zIndex: 1,
               }}
             />
           );
@@ -229,13 +237,22 @@ export default function IntegratedTimeline({
 
         {/* Central timeline axis */}
         <Box
+          className="absolute top-0 right-0"
           sx={{
-            position: 'absolute',
-            left: 0,
-            right: 0,
             top: `${timelineCenterY}px`,
             height: '2px',
-            backgroundColor: colors.grey[400],
+            backgroundColor: theme.palette.text.primary,
+          }}
+        />
+
+        {/* Horizontal divider line between jobs */}
+        <Box
+          className="absolute left-0 right-0"
+          sx={{
+            top: `${timelineCenterY}px`,
+            height: '1px',
+            backgroundColor: theme.palette.text.primary,
+            opacity: 0.5,
           }}
         />
 
@@ -258,13 +275,14 @@ export default function IntegratedTimeline({
                 height: `${barHeight}px`,
                 backgroundColor: companyColor,
                 opacity: isHovered ? 1 : 0.8,
-                border: `2px solid ${colors.white}`,
+                border: `2px solid ${theme.palette.background.paper}`,
                 borderRadius: '4px',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 transition: 'opacity 0.2s',
+                zIndex: 10,
               }}
               onMouseEnter={() => setHoveredCompany(index)}
               onMouseLeave={() => setHoveredCompany(null)}
@@ -275,7 +293,7 @@ export default function IntegratedTimeline({
                   sx={{
                     fontSize: '10px',
                     fontWeight: '600',
-                    color: colors.white,
+                    color: theme.palette.common.white,
                     textAlign: 'center',
                     whiteSpace: 'nowrap',
                     padding: '0 4px',
@@ -292,38 +310,89 @@ export default function IntegratedTimeline({
                     bottom: '100%',
                     left: '50%',
                     transform: 'translateX(-50%)',
-                    marginBottom: '8px',
-                    backgroundColor: colors.black,
-                    color: colors.white,
-                    padding: '8px 12px',
-                    borderRadius: '4px',
-                    fontSize: '12px',
-                    whiteSpace: 'nowrap',
-                    zIndex: 1000,
-                    boxShadow: '0 2px 8px rgba(0,0,0,0.2)',
+                    marginBottom: '12px',
+                    backgroundColor: theme.palette.background.paper,
+                    color: theme.palette.text.primary,
+                    padding: '16px',
+                    borderRadius: '8px',
+                    minWidth: '220px',
+                    maxWidth: '280px',
+                    zIndex: 9999,
+                    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15), 0 0 1px rgba(0, 0, 0, 0.1)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '8px',
+                    pointerEvents: 'none',
                     '&::after': {
                       content: '""',
                       position: 'absolute',
                       top: '100%',
                       left: '50%',
                       transform: 'translateX(-50%)',
-                      border: `4px solid transparent`,
-                      borderTopColor: colors.black,
+                      width: 0,
+                      height: 0,
+                      border: '6px solid transparent',
+                      borderTopColor: theme.palette.background.paper,
                     },
                   }}
                 >
-                  <Typography variant="body2" sx={{ fontSize: '12px', fontWeight: '600' }}>
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      fontSize: '14px',
+                      fontWeight: '600',
+                      color: theme.palette.text.primary,
+                      userSelect: 'none',
+                      lineHeight: 1.4,
+                    }}
+                  >
                     {company.companyName}
                   </Typography>
                   {company.role && (
-                    <Typography variant="body2" sx={{ fontSize: '11px', marginTop: '2px' }}>
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        fontSize: '13px',
+                        color: theme.palette.text.secondary,
+                        marginTop: '4px',
+                        userSelect: 'none',
+                        lineHeight: 1.5,
+                      }}
+                    >
                       {company.role}
                     </Typography>
                   )}
-                  <Typography variant="body2" sx={{ fontSize: '11px', marginTop: '2px' }}>
-                    {formatDate(company.startYear, company.startMonth)} -{' '}
-                    {company.endYear ? formatDate(company.endYear, company.endMonth) : 'Present'}
-                  </Typography>
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '8px' }}>
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        fontSize: '12px',
+                        color: theme.palette.text.secondary,
+                        userSelect: 'none',
+                      }}
+                    >
+                      {formatDate(company.startYear, company.startMonth)} -{' '}
+                      {company.endYear ? formatDate(company.endYear, company.endMonth) : 'Present'}
+                    </Typography>
+                    <Button
+                      variant="contained"
+                      size="small"
+                      sx={{
+                        backgroundColor: theme.palette.primary.main,
+                        color: theme.palette.common.white,
+                        textTransform: 'none',
+                        fontSize: '12px',
+                        padding: '4px 12px',
+                        borderRadius: '6px',
+                        minWidth: 'auto',
+                        '&:hover': {
+                          backgroundColor: theme.palette.primary.dark,
+                        },
+                      }}
+                    >
+                      Details
+                    </Button>
+                  </Box>
                 </Box>
               )}
             </Box>
@@ -350,13 +419,14 @@ export default function IntegratedTimeline({
                 height: `${barHeight}px`,
                 backgroundColor: companyColor,
                 opacity: isHovered ? 1 : 0.8,
-                border: `2px solid ${colors.white}`,
+                border: `2px solid ${theme.palette.background.paper}`,
                 borderRadius: '4px',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 transition: 'opacity 0.2s',
+                zIndex: 10,
               }}
               onMouseEnter={() => setHoveredCompany(companyLanes.above.length + index)}
               onMouseLeave={() => setHoveredCompany(null)}
@@ -367,7 +437,7 @@ export default function IntegratedTimeline({
                   sx={{
                     fontSize: '10px',
                     fontWeight: '600',
-                    color: colors.white,
+                    color: theme.palette.common.white,
                     textAlign: 'center',
                     whiteSpace: 'nowrap',
                     padding: '0 4px',
@@ -384,38 +454,89 @@ export default function IntegratedTimeline({
                     top: '100%',
                     left: '50%',
                     transform: 'translateX(-50%)',
-                    marginTop: '8px',
-                    backgroundColor: colors.black,
-                    color: colors.white,
-                    padding: '8px 12px',
-                    borderRadius: '4px',
-                    fontSize: '12px',
-                    whiteSpace: 'nowrap',
-                    zIndex: 1000,
-                    boxShadow: '0 2px 8px rgba(0,0,0,0.2)',
+                    marginTop: '12px',
+                    backgroundColor: theme.palette.background.paper,
+                    color: theme.palette.text.primary,
+                    padding: '16px',
+                    borderRadius: '8px',
+                    minWidth: '220px',
+                    maxWidth: '280px',
+                    zIndex: 9999,
+                    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15), 0 0 1px rgba(0, 0, 0, 0.1)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '8px',
+                    pointerEvents: 'none',
                     '&::after': {
                       content: '""',
                       position: 'absolute',
                       bottom: '100%',
                       left: '50%',
                       transform: 'translateX(-50%)',
-                      border: `4px solid transparent`,
-                      borderBottomColor: colors.black,
+                      width: 0,
+                      height: 0,
+                      border: '6px solid transparent',
+                      borderBottomColor: theme.palette.background.paper,
                     },
                   }}
                 >
-                  <Typography variant="body2" sx={{ fontSize: '12px', fontWeight: '600' }}>
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      fontSize: '14px',
+                      fontWeight: '600',
+                      color: theme.palette.text.primary,
+                      userSelect: 'none',
+                      lineHeight: 1.4,
+                    }}
+                  >
                     {company.companyName}
                   </Typography>
                   {company.role && (
-                    <Typography variant="body2" sx={{ fontSize: '11px', marginTop: '2px' }}>
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        fontSize: '13px',
+                        color: theme.palette.text.secondary,
+                        marginTop: '4px',
+                        userSelect: 'none',
+                        lineHeight: 1.5,
+                      }}
+                    >
                       {company.role}
                     </Typography>
                   )}
-                  <Typography variant="body2" sx={{ fontSize: '11px', marginTop: '2px' }}>
-                    {formatDate(company.startYear, company.startMonth)} -{' '}
-                    {company.endYear ? formatDate(company.endYear, company.endMonth) : 'Present'}
-                  </Typography>
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '8px' }}>
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        fontSize: '12px',
+                        color: theme.palette.text.secondary,
+                        userSelect: 'none',
+                      }}
+                    >
+                      {formatDate(company.startYear, company.startMonth)} -{' '}
+                      {company.endYear ? formatDate(company.endYear, company.endMonth) : 'Present'}
+                    </Typography>
+                    <Button
+                      variant="contained"
+                      size="small"
+                      sx={{
+                        backgroundColor: theme.palette.primary.main,
+                        color: theme.palette.common.white,
+                        textTransform: 'none',
+                        fontSize: '12px',
+                        padding: '4px 12px',
+                        borderRadius: '6px',
+                        minWidth: 'auto',
+                        '&:hover': {
+                          backgroundColor: theme.palette.primary.dark,
+                        },
+                      }}
+                    >
+                      Details
+                    </Button>
+                  </Box>
                 </Box>
               )}
             </Box>
@@ -431,7 +552,7 @@ export default function IntegratedTimeline({
           // Alternate marker positions above the timeline
           // Create variation: alternate between different heights above the plane
           const variation = index % 4;
-          const markerOffset = -60 - (variation * 10); // -60px, -70px, -80px, -90px alternating
+          const markerOffset = -50 - (variation * 8); // -50px, -58px, -66px, -74px alternating
           const markerY = timelineCenterY + markerOffset;
 
           return (
@@ -444,13 +565,14 @@ export default function IntegratedTimeline({
                   top: `${Math.min(timelineCenterY, markerY)}px`,
                   width: '1px',
                   height: `${Math.abs(markerOffset)}px`,
-                  borderLeft: `1px dashed ${colors.grey[400]}`,
+                  borderLeft: `1px dashed ${theme.palette.warning.main}`,
                   transform: 'translateX(-50%)',
                 }}
               />
 
               {/* Marker circle */}
               <Box
+                className="timeline-point-pulse"
                 sx={{
                   position: 'absolute',
                   left: `${position}%`,
@@ -459,17 +581,14 @@ export default function IntegratedTimeline({
                   width: `${markerRadius * 2}px`,
                   height: `${markerRadius * 2}px`,
                   borderRadius: '50%',
-                  backgroundColor: colors.white,
-                  border: `2px solid ${colors.grey[400]}`,
+                  backgroundColor: theme.palette.background.paper,
+                  border: `2px solid ${theme.palette.divider}`,
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   zIndex: 10,
-                  transition: 'transform 0.2s',
-                  '&:hover': {
-                    transform: 'translate(-50%, -50%) scale(1.2)',
-                  },
+                  color: pointColor,
                 }}
                 onMouseEnter={() => setHoveredPoint(index)}
                 onMouseLeave={() => setHoveredPoint(null)}
@@ -493,59 +612,106 @@ export default function IntegratedTimeline({
                     left: `${position}%`,
                     top: `${markerY}px`,
                     transform: markerOffset < 0 ? 'translate(-50%, calc(-100% - 12px))' : 'translate(-50%, 12px)',
-                    backgroundColor: colors.black,
-                    color: colors.white,
-                    padding: '8px 12px',
-                    borderRadius: '4px',
-                    fontSize: '12px',
-                    maxWidth: '200px',
-                    zIndex: 1000,
-                    boxShadow: '0 2px 8px rgba(0,0,0,0.2)',
+                    backgroundColor: theme.palette.background.paper,
+                    color: theme.palette.text.primary,
+                    padding: '16px',
+                    borderRadius: '8px',
+                    minWidth: '220px',
+                    maxWidth: '280px',
+                    zIndex: 9999,
+                    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15), 0 0 1px rgba(0, 0, 0, 0.1)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '8px',
+                    pointerEvents: 'none',
                     '&::after': {
                       content: '""',
                       position: 'absolute',
                       left: '50%',
                       transform: 'translateX(-50%)',
-                      border: `4px solid transparent`,
+                      width: 0,
+                      height: 0,
+                      border: '6px solid transparent',
                       ...(markerOffset < 0
                         ? {
-                            bottom: '-8px',
-                            borderTopColor: colors.black,
+                            bottom: '-12px',
+                            borderTopColor: theme.palette.background.paper,
                           }
                         : {
-                            top: '-8px',
-                            borderBottomColor: colors.black,
+                            top: '-12px',
+                            borderBottomColor: theme.palette.background.paper,
                           }),
                     },
                   }}
                 >
-                  <Typography variant="body2" sx={{ fontSize: '12px', fontWeight: '600' }}>
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      fontSize: '14px',
+                      fontWeight: '600',
+                      color: theme.palette.text.primary,
+                      userSelect: 'none',
+                      lineHeight: 1.4,
+                    }}
+                  >
                     {point.title}
                   </Typography>
                   {point.description && (
-                    <Typography variant="body2" sx={{ fontSize: '11px', marginTop: '4px' }}>
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        fontSize: '13px',
+                        color: theme.palette.text.secondary,
+                        marginTop: '4px',
+                        userSelect: 'none',
+                        lineHeight: 1.5,
+                      }}
+                    >
                       {point.description}
                     </Typography>
                   )}
-                  <Typography variant="body2" sx={{ fontSize: '11px', marginTop: '4px' }}>
-                    {formatDate(point.year, point.month)}
-                  </Typography>
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '8px' }}>
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        fontSize: '12px',
+                        color: theme.palette.text.secondary,
+                        userSelect: 'none',
+                      }}
+                    >
+                      {formatDate(point.year, point.month)}
+                    </Typography>
+                    <Button
+                      variant="contained"
+                      size="small"
+                      sx={{
+                        backgroundColor: theme.palette.primary.main,
+                        color: theme.palette.common.white,
+                        textTransform: 'none',
+                        fontSize: '12px',
+                        padding: '4px 12px',
+                        borderRadius: '6px',
+                        minWidth: 'auto',
+                        '&:hover': {
+                          backgroundColor: theme.palette.primary.dark,
+                        },
+                      }}
+                    >
+                      Details
+                    </Button>
+                  </Box>
                 </Box>
               )}
             </Box>
           );
         })}
 
-        {/* Arrow-shaped year segments */}
+        {/* Flat breadcrumb-style year segments */}
         <Box
+          className="absolute left-0 right-0 flex items-end"
           sx={{
-            position: 'absolute',
-            bottom: 0,
-            left: 0,
-            right: 0,
-            height: `${yearLabelHeight}px`,
-            display: 'flex',
-            alignItems: 'flex-end',
+            bottom: `-${arrowSegmentHeight}px`,
+            height: `${arrowSegmentHeight}px`,
           }}
         >
           {jobStartYears.map((year, index) => {
@@ -554,9 +720,11 @@ export default function IntegratedTimeline({
             const nextPosition = nextYear
               ? ((nextYear - startYear) / (totalYears - 1)) * 100
               : 100;
-            const segmentWidth = nextPosition - currentPosition;
-            const segmentColor = arrowSegmentColors[index % arrowSegmentColors.length];
-            const arrowPointHeight = 15;
+            const segmentWidth = (nextPosition - currentPosition);
+            const segmentColor = breadcrumbColors[index % breadcrumbColors.length];
+            const chevronSize = 20; // Size of the chevron triangle
+            const isFirst = index === 0;
+            const isLast = index === jobStartYears.length - 1;
 
             return (
               <Box
@@ -564,24 +732,64 @@ export default function IntegratedTimeline({
                 sx={{
                   position: 'absolute',
                   left: `${currentPosition}%`,
-                  width: `${segmentWidth}%`,
+                  width: isLast ? 'auto' : `${segmentWidth}%`,
+                  right: isLast ? 0 : 'auto',
                   height: `${arrowSegmentHeight}px`,
-                  clipPath: 'polygon(0 0, calc(100% - 15px) 0, 100% 50%, calc(100% - 15px) 100%, 0 100%)',
                   backgroundColor: segmentColor,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'flex-start',
-                  paddingLeft: '8px',
+                  paddingLeft: isFirst ? '12px' : '28px',
+                  paddingRight: isLast ? '16px' : '12px',
+                  marginRight: isLast ? 0 : `${chevronSize}px`,
                   zIndex: jobStartYears.length - index, // Later segments on top
+                  overflow: 'visible',
+                  // Rounded corners for first and last
+                  ...(isFirst && {
+                    borderTopLeftRadius: '4px',
+                    borderBottomLeftRadius: '4px',
+                  }),
+                  ...(isLast && {
+                    borderTopRightRadius: '4px',
+                    borderBottomRightRadius: '4px',
+                  }),
+                  // Chevron on the right (except last item)
+                  ...(!isLast && {
+                    '&::after': {
+                      content: '""',
+                      position: 'absolute',
+                      right: `-${chevronSize}px`,
+                      top: 0,
+                      width: 0,
+                      height: 0,
+                      borderTop: `${arrowSegmentHeight / 2}px solid transparent`,
+                      borderBottom: `${arrowSegmentHeight / 2}px solid transparent`,
+                      borderLeft: `${chevronSize}px solid ${segmentColor}`,
+                      zIndex: 1,
+                    },
+                  }),
+                  // Chevron on the left (except first item) - creates the notch
+                  ...(!isFirst && {
+                    '&::before': {
+                      content: '""',
+                      position: 'absolute',
+                      left: 0,
+                      top: 0,
+                      width: 0,
+                      height: 0,
+                      borderTop: `${arrowSegmentHeight / 2}px solid transparent`,
+                      borderBottom: `${arrowSegmentHeight / 2}px solid transparent`,
+                      borderLeft: `${chevronSize}px solid ${theme.palette.background.default}`,
+                      zIndex: 2,
+                    },
+                  }),
                 }}
               >
                 <Typography
-                  variant="body2"
+                  variant="body2" fontSize="10px" fontWeight="400" color={theme.palette.getContrastText(segmentColor)}
+                  className="relative z-3 select-none whitespace-nowrap overflow-visible text-left"
                   sx={{
-                    fontSize: '11px',
-                    fontWeight: '400',
-                    color: colors.white,
-                    textAlign: 'left',
+                    color: theme.palette.getContrastText(segmentColor),
                   }}
                 >
                   {year}

@@ -15,7 +15,7 @@
   }
 
   body {
-    @apply h-full bg-white font-sans;
+    @apply h-full font-sans;
   }
 
   #root {
@@ -26,6 +26,50 @@
   .recharts-tooltip-wrapper {
     transition: opacity 1s ease-in-out !important;
     will-change: opacity;
+  }
+
+  /* Pulsating animation for timeline points */
+  @keyframes pulse {
+    0%, 100% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: translate(-50%, -50%) scale(1.15);
+      opacity: 0.9;
+    }
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0.6;
+    }
+    50% {
+      transform: translate(-50%, -50%) scale(1.5);
+      opacity: 0;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(1.5);
+      opacity: 0;
+    }
+  }
+
+  .timeline-point-pulse {
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .timeline-point-pulse::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    animation: pulse-ring 2s ease-out infinite;
+    pointer-events: none;
   }
 
 }

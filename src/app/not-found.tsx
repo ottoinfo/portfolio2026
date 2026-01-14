@@ -1,10 +1,11 @@
 import { Typography } from "@mui/material";
 import { Metadata } from "next";
 import Link from "next/link";
+import constants from "@/constants";
 
 export const metadata: Metadata = {
-  title: "404 - Page Not Found",
-  description: "Page not found",
+  title: `${constants.app.pageNotFound} - ${constants.seoMetadata.title}`,
+  description: `${constants.app.pageNotFound}`,
   robots: {
     index: false,
     follow: false,
@@ -19,16 +20,16 @@ export default function NotFound() {
           variant="h1"
           className="text-6xl font-extrabold leading-9 tracking-tight  md:border-r-2 md:px-6 md:text-8xl md:leading-14"
         >
-          404
+          {constants.app.pageNotFound}
         </Typography>
       </div>
       <div className="max-w-md">
         <Typography className="mb-4 text-xl font-bold leading-normal md:text-2xl">
-          Sorry we couldn&apos;t find this page.
+          {constants.app.pageNotFound}
         </Typography>
 
         <Link href="/" className="underline">
-          Back to Safety
+          {constants.app.backToSafety}
         </Link>
       </div>
     </div>

@@ -3,20 +3,17 @@ import { Poppins } from "next/font/google";
 import { ReactNode } from "react";
 import LineBreak from "@/components/LineBreak";
 import AppThemeProvider from "@/styles/muiTheme/index";
-import ThemeToggle from "@/components/ThemeToggle";
 import "@/styles/globals.css";
+import constants from "@/constants";
 
 const poppins = Poppins({
-  weight: ['400', '500', '600'],
-  subsets: ['latin'],
-  variable: '--font-poppins',
-  display: 'swap',
+  weight: ["400", "500", "600"],
+  subsets: ["latin"],
+  variable: "--font-poppins",
+  display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "Otto+Info",
-  description: "Portfolio application built with Next.js and TypeScript",
-};
+export const metadata: Metadata = constants.seoMetadata;
 
 export default function RootLayout({
   children,
@@ -33,10 +30,12 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={poppins.className}>
         <AppThemeProvider>
-          <ThemeToggle />
           {header}
           <LineBreak />
-          <main className="flex flex-col min-h-screen">
+          <main
+            className="flex flex-col min-h-screen"
+            style={{ marginTop: "20px", marginBottom: "20px" }}
+          >
             {children}
           </main>
           <LineBreak />

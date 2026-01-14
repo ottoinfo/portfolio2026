@@ -3,8 +3,8 @@
     "companyName": "Freelance",
     "companyType": "Portfolio & Freelance Work",
     "role": "Web Designer/Developer",
-    "description": "Freelance web designer and developer. I have worked with a variety of clients to create websites and applications.",
-    "ide": [],
+    "description": "Earlier in my career, I worked independently as a software consultant, building custom software solutions for companies and organizations across a wide range of industries.Freelance web designer and developer. I have worked with a variety of clients to create websites and applications.",
+    "tools": [],
     "work": [],
     "milestone": [],
     "skill": [],
@@ -16,16 +16,35 @@
   },
   {
     "companyName": "Globe/Dwindle Distribution",
-    "companyType": "Action Sports",
+    "companyType": "Action Sports, B2B",
     "role": "Web Designer/Developer",
-    "description": "Globe is a manufacturer of skate/surf footwear and apparel. Dwindle is the largest skateboarding manufacturer and distributor. As an in-house web designer and developer, I designed and maintained 7+ brands while collaborating with art directors, brand managers, and marketing teams. Responsibilities included database maintenance, site updates, email blasts, video conversion, and production art. Built a B2B E-Catalog System in Flash/AS3 with database integration to live inventory that is currently in use by over 3,000 retailers and distributors worldwide.",
-    "ide": [],
+    "description": "Globe is a manufacturer of skate/surf footwear and apparel. Dwindle is the largest skateboarding manufacturer and distributor. As an in-house web designer and developer, I designed and maintained 7+ brands while collaborating with art directors, brand managers, and marketing teams. Responsibilities included database maintenance, site updates, email blasts, video conversion, and production art.",
+    "tools": [
+      "FTP",
+      "MediaTemple",
+      "Dreamweaver",
+      "Photoshop",
+      "Illustrator",
+      "MailChimp"
+    ],
     "work": [],
     "milestone": [],
     "skill": [
-      { "title": "B2B Ordering System", "description": "I led the development of the session management system, a web-based application that allows users to manage their sessions and track their progress." }
+      {
+        "title": "B2B Ordering System",
+        "description": "Built a B2B E-Catalog System in Flash/AS3 with database integration to live inventory that is currently in use by over 3,000 retailers and distributors worldwide. CSV to XML conversion for the B2B Ordering System. I led the development of the session management system, a web-based application that allows users to manage their sessions and track their progress."
+      }
     ],
-    "technology": ["Email Marketing", "Flash", "AS3", "MySQL", "PHP", "HTML", "CSS", "JavaScript"],
+    "technology": [
+      "Email Marketing",
+      "Flash",
+      "AS3",
+      "MySQL",
+      "PHP",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
     "startYear": 2007,
     "startMonth": 2,
     "endYear": 2009,
@@ -36,11 +55,20 @@
     "companyType": "E-Commerce / Digital Marketing",
     "role": "Junior Developer",
     "description": "Created an innovative loyalty and rewards platform leveraging social networks with gamification mechanics. Collaborated with co-founders to develop marketing strategy, brand voice, and creative style guides, which led to a $5.4M venture capital investment.",
-    "ide": [],
+    "tools": [],
     "work": [],
     "milestone": [],
     "skill": [],
-    "technology": ["PHP", "MySQL", "HTML", "CSS", "JavaScript", "Flash", "Flex", "Smarty Templates"],
+    "technology": [
+      "PHP",
+      "MySQL",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Flash",
+      "Flex",
+      "Smarty Templates"
+    ],
     "startYear": 2010,
     "startMonth": 4,
     "endYear": 2011,
@@ -51,32 +79,69 @@
     "companyType": "Corporate Retail & Digital Marketing",
     "role": "Web Engineer",
     "description": "Help to manage the social media endeavors for three brands: Chico's, Soma Intimates, & White House | Black Market. I build out custom facebook applications and micro sites.",
-    "ide": [],
+    "tools": [],
     "work": [],
     "milestone": [
-      { "title": "IT Audits", "description": "I led the development of the session management system, a web-based application that allows users to manage their sessions and track their progress." }
+      {
+        "title": "IT Audits",
+        "description": "I led the development of the session management system, a web-based application that allows users to manage their sessions and track their progress.",
+        "year": 2011,
+        "month": 9
+      }
     ],
     "skill": [],
-    "technology": ["Facebook", "Google+","Social Media", "PHP", "MySQL", "HTML", "CSS", "JavaScript"],
+    "technology": [
+      "Facebook",
+      "Google+",
+      "Social Media",
+      "PHP",
+      "MySQL",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
     "startYear": 2011,
     "startMonth": 4,
     "endYear": 2012,
     "endMonth": 5
   },
   {
-    "companyName": "Hyfn",
-    "companyType": "Design Agency & Digital Marketing",
+    "companyName": "Hyfn & Hyfn8",
+    "companyType": "Design Agency, Digital Marketing, SaaS",
     "role": "Web Developer",
-    "description": "",
-    "ide": [],
+    "description": "Design agency and digital marketing company. I built websites and applications for clients in a variety of industries.",
+    "tools": [],
     "work": [],
     "milestone": [
-      { "title": "Levis Lookbook", "description": "Parallax design for the Levis Lookbook website with interactive videos. Backwards compatibility for IE8 and IE9." },
-      { "title": "Facebook Ads", "description": "I led the development of the session management system, a web-based application that allows users to manage their sessions and track their progress." },
-      { "title": "Backbone to React Migration", "description": "I led the development of the session management system, a web-based application that allows users to manage their sessions and track their progress." }
+      {
+        "title": "Levis 2012 Fall Lookbook",
+        "description": "Levi's wanted to instill a sense of sophistication in an immersive Web experience centering on user interaction. Built in HTML with exhilarating parallax animations, the Levi's site features a 360-degree view of a man on a bicycle that users can command. To accommodate the global reach of the fashion icon, a custom CMS was built to granularly control new instances (front and back end) for local markets.. Within two days of launch, HYFN's development team had deployed in 28 markets. The site is live today in more than 50 territories, including custom solutions to account for browser discrepancies such as the prevalence of Internet Explorer 6 in China.",
+        "year": 2013,
+        "month": 6,
+        "link": "https://www.levis.com/lookbook"
+      },
+      {
+        "title": "Google: GoMo",
+        "description": "Google's B2B initiative aimed to educate small business owners about the importance of optimizing for mobile -- and how to do it. GoMo won the 2012 OMMA Award for Best Integrated B2B Online Campaign. The site experience has been accessed by hundreds of thousands of businesses worldwide, running reports on their Web properties and syncing them with Google-vetted resources to improve their mobile compatibility."
+      },
+      {
+        "title": "Hyfn8:Facebook Ads",
+        "description": "After a year and half of agency work, the company decided to build a Facebook Ads platform. HYFN8 provides tools for publishing advertising on Facebook, Twitter and Pinterest, publishing content, analytics, and listening analysis for social channels and the web. All of this is customized for your teams with user-specific dashboards, granular permissions, and exportable data that empowers cross-functional teams.",
+        "year": 2014,
+        "month": 3
+      }
     ],
     "skill": [],
-    "technology": ["Backbone.js", "React", "Ruby on Rails", "Sinatra", "PostgreSQL", "HTML", "CSS", "JavaScript"],
+    "technology": [
+      "Backbone.js",
+      "React",
+      "Ruby on Rails",
+      "Sinatra",
+      "PostgreSQL",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
     "startYear": 2012,
     "startMonth": 4,
     "endYear": 2016,
@@ -87,11 +152,18 @@
     "companyType": "Media Management & Collaboration Platform",
     "role": "Senior Frontend Developer",
     "description": "WireDrive is a media management and collaboration platform for agencies and production houses. Led the migration of the presentation layer from an Ember.js application to a React application using Webpack, Redux, Redux-Saga, and Immutable.js. The system enabled secure authentication, commenting, approval workflows, and asset downloads. Also developed an Electron desktop application for messaging and project tracking.",
-    "ide": [],
+    "tools": [],
     "work": [],
     "milestone": [],
     "skill": [],
-    "technology": ["React", "Redux", "Redux-Saga", "Immutable.js", "Ember.js", "Electron"],
+    "technology": [
+      "React",
+      "Redux",
+      "Redux-Saga",
+      "Immutable.js",
+      "Ember.js",
+      "Electron"
+    ],
     "startYear": 2016,
     "startMonth": 12,
     "endYear": 2017,
@@ -102,17 +174,74 @@
     "companyType": "E-Commerce & Online Art Gallery",
     "role": "Lead / Senior Frontend Engineer",
     "description": "Saatchi Art Group is a Los Angeles-based e-commerce platform and online art gallery. Saatchi Art is an art platform that aims to help new artists enter the global art market. It is composed of the Saatchi Art online marketplace,",
-    "ide": ["Slack", "Slack", "Jira", "Confluence", "Slack", "Zoom", "Sentry", "AWS", "Docker", "Kubernetes", "Helm", "Jenkins", "CircleCI", "GitHub", "GitLab"],
+    "tools": [
+      "Slack",
+      "Slack",
+      "Jira",
+      "Confluence",
+      "Slack",
+      "Zoom",
+      "Sentry",
+      "AWS",
+      "Docker",
+      "Kubernetes",
+      "Helm",
+      "Jenkins",
+      "CircleCI",
+      "GitHub",
+      "GitLab"
+    ],
     "work": [],
     "milestone": [
-      { "title": "LG TV Application", "description": "I led the development of the LG TV application, a web-based application that allows users to browse and purchase art from the Saatchi Art platform." },
-      { "title": "NFT Marketplace", "description": "I led the development of the NFT marketplace, a web-based application that allows users to browse and purchase art from the Saatchi Art platform." },
-      { "title": "Embrace Next.JS", "description": "I led the development of the session management system, a web-based application that allows users to manage their sessions and track their progress." },
-      { "title": "Lead Frontend Engineering Team", "description": "I led the development of the session management system, a web-based application that allows users to manage their sessions and track their progress." },
-      { "title": "Lighthouse & ADA Compliance", "description": "I led the development of the session management system, a web-based application that allows users to manage their sessions and track their progress." }
+      {
+        "title": "LG TV Application",
+        "description": "I led the development of the LG TV application, a web-based application that allows users to browse and purchase art from the Saatchi Art platform.",
+        "year": 2019,
+        "month": 3
+      },
+      {
+        "title": "NFT Marketplace",
+        "description": "I led the development of the NFT marketplace, a web-based application that allows users to browse and purchase art from the Saatchi Art platform.",
+        "year": 2021,
+        "month": 5
+      },
+      {
+        "title": "Embrace Next.JS",
+        "description": "I led the development of the session management system, a web-based application that allows users to manage their sessions and track their progress.",
+        "year": 2022,
+        "month": 8
+      },
+      {
+        "title": "Lead Frontend Engineering Team",
+        "description": "I led the development of the session management system, a web-based application that allows users to manage their sessions and track their progress.",
+        "year": 2023,
+        "month": 2
+      },
+      {
+        "title": "Lighthouse & ADA Compliance",
+        "description": "I led the development of the session management system, a web-based application that allows users to manage their sessions and track their progress.",
+        "year": 2024,
+        "month": 9
+      }
     ],
     "skill": [],
-    "technology": ["React", "Redux", "Next.js", "TypeScript", "Flow", "Styled Components", "Sass", "Node.js", "Express", "Redis", "Docker", "Webpack", "Stripe", "PayPal", "Wordpress"],
+    "technology": [
+      "React",
+      "Redux",
+      "Next.js",
+      "TypeScript",
+      "Flow",
+      "Styled Components",
+      "Sass",
+      "Node.js",
+      "Express",
+      "Redis",
+      "Docker",
+      "Webpack",
+      "Stripe",
+      "PayPal",
+      "Wordpress"
+    ],
     "startYear": 2017,
     "startMonth": 8,
     "endYear": 2025,
@@ -120,16 +249,44 @@
   },
   {
     "companyName": "Instil",
-    "companyType": "B2C E-Commerce",
+    "companyType": "SaaS, B2C, E-Commerce",
     "role": "Senior UI Engineer",
     "description": "A modern platform empowering nonprofits to unlock their full potential.",
-    "ide": ["Cursor", "VS Code", "Figma", "Jira", "Confluence", "Slack", "Zoom", "Shortcut", "Netlify", "Datadog", "Sentry", "Python"],
+    "tools": [
+      "Cursor",
+      "VS Code",
+      "Figma",
+      "Jira",
+      "Confluence",
+      "Slack",
+      "Zoom",
+      "Shortcut",
+      "Netlify",
+      "Datadog",
+      "Sentry",
+      "Python"
+    ],
     "work": [],
     "milestone": [
-      { "title": "Docker Local Development Environment", "description": "I led the development of the session management system, a web-based application that allows users to manage their sessions and track their progress." }
+      {
+        "title": "Docker Local Development Environment",
+        "description": "I led the development of the session management system, a web-based application that allows users to manage their sessions and track their progress.",
+        "year": 2025,
+        "month": 10
+      }
     ],
     "skill": [],
-    "technology": ["React", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Edge", "Relay", "GraphQL", "PostgreSQL"],
+    "technology": [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Edge",
+      "Relay",
+      "GraphQL",
+      "PostgreSQL"
+    ],
     "startYear": 2025,
     "startMonth": 7,
     "endYear": 2026,

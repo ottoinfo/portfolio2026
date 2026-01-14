@@ -9,5 +9,4 @@
   "[typescript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
-  "i18n-ally.localesPaths": ["messages", "src/components/i18n"]
 }

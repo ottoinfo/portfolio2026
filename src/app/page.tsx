@@ -1,10 +1,8 @@
 import { Typography } from "@mui/material";
-import IntegratedTimeline, { IntegratedTimelinePoint } from "@/components/IntegratedTimeline";
+import IntegratedTimeline from "@/components/IntegratedTimeline";
 import LineBreak from "@/components/LineBreak";
 import Section from "@/components/Section";
-import Timeline, { TimelinePoint } from "@/components/Timeline";
-import TimelineChart, { TimelineChartPoint, CompanyEmployment } from "@/components/TimelineChart";
-import { timelineData, workData as companiesData, jobHistoryData } from "@/constants";
+import VerticalTimeline from "@/components/VerticalTimeline";
 
 export default function Home() {
   return (
@@ -14,24 +12,52 @@ export default function Home() {
           About Me
         </Typography>
         <Typography variant="body1" className="mb-8 text-lg">
-          <strong>Experience:</strong>I am a software engineer with a passion
-          for building web applications. <strong>Experience:</strong>I am a software engineer with a passion
-          for building web applications. <strong>Experience:</strong>I am a software engineer with a passion
-          for building web applications. <strong>Experience:</strong>I am a software engineer with a passion
-          for building web applications. <strong>Experience:</strong>I am a software engineer with a passion
-          for building web applications.
+          <strong>Experience:</strong> I am a senior frontend engineer with 20+
+          years of diverse experience building scalable web applications. In the
+          past, I have had the opportunity to develop software across a variety
+          of settings — from advertising agencies and large corporations to
+          start-ups and small digital product studios. I have led engineering
+          teams, architected modern React/Next.js applications, and delivered
+          products that have served millions of users and secured venture
+          capital funding.
         </Typography>
         <Typography variant="body1" className="mb-8 text-lg">
-          <strong>Education:</strong> I am a software engineer with a passion
-          for building web applications.
+          <strong>Education:</strong> Bachelor of Fine Arts in Photography from
+          the California State University, Fullerton.
         </Typography>
         <Typography variant="body1" className="mb-8 text-lg">
-          <strong>Connecting:</strong> I am a guide for product and design teams
-          to build better products.
+          <strong>Guidance:</strong> Acted as a technical guide between product
+          and design, translating ideas into scalable front-end solutions and
+          helping teams navigate constraints, tradeoffs, and implementation
+          details to deliver a polished final product.
         </Typography>
         <Typography variant="body1" className="mb-8 text-lg">
-          I am a software engineer with a passion for building web applications.
+          <strong>Future:</strong> I just want to write code. Meetings are part
+          of the work life, but if I spend more time in meeting then coding then
+          I am not doing my job.
         </Typography>
+        <blockquote>
+          “Meetings are part of the climb. Shipping code is how we reach the
+          summit.”
+        </blockquote>
+      </Section>
+
+      <LineBreak />
+
+      <Section>
+        <Typography variant="h5" className="mb-4 font-bold">
+          Work Experience
+        </Typography>
+        <IntegratedTimeline />
+      </Section>
+
+      <LineBreak />
+
+      <Section>
+        <Typography variant="h5" className="mb-4 font-bold">
+          Timeline
+        </Typography>
+        <VerticalTimeline />
       </Section>
 
       <LineBreak />
@@ -41,73 +67,28 @@ export default function Home() {
           How It Started
         </Typography>
         <Typography variant="body1" className="mb-8 text-lg">
-          I was 6 months from graduation with a Bachelor of Fine Arts in Photography when I decided I needed to have a website. With no experience in web development, I decided to teach myself how to code. I started with Dreamweaver and thought flash seemed like a good idea. People then would question me, so you build websites, and I would say "sure, I can build a website".
-          From there my journey began. I started doing freelance work. I spent the next couple years going to borders and barnes and knobles and reading every book I could get my hands on. Tried to
+          I was 6 months from graduation with a Bachelor of Fine Arts in
+          Photography when I decided I needed to have a website for my
+          portfolio. With no experience in web development, I decided to teach
+          myself how to code. I started with Dreamweaver and thought flash
+          seemed like a good idea. People then would question me, so you build
+          websites, and I would say "sure, I can build a website". From there my
+          journey began. I started doing freelance work. I spent the next couple
+          years going to borders and barnes and knobles and reading every book I
+          could get my hands on. Tried to
         </Typography>
       </Section>
 
       <LineBreak />
-{/*
-      <Section>
-        <Typography variant="h5" className="mb-4 font-bold">
-          History
-        </Typography>
-        <Typography variant="body1" className="mb-8 text-lg">
-          My journey as a developer over the past 20 years. Click on any point to learn more.
-        </Typography>
-        <Timeline
-          startYear={2006}
-          endYear={2026}
-          points={timelineData as TimelinePoint[]}
-        />
-      </Section>
-
-      <LineBreak /> */}
-
-      {/* <Section>
-        <Typography variant="h5" className="mb-4 font-bold">
-          Experience Timeline
-        </Typography>
-        <Typography variant="body1" className="mb-8 text-lg">
-          Interactive chart view of my development journey. Filter by tags or categories to explore specific areas.
-        </Typography>
-        <TimelineChart
-          startYear={2006}
-          endYear={2026}
-          points={timelineData as TimelineChartPoint[]}
-          companies={companiesData as CompanyEmployment[]}
-        />
-      </Section>
-
-      <LineBreak /> */}
 
       <Section>
         <Typography variant="h5" className="mb-4 font-bold">
-          Integrated Timeline
+          Things that Interest Me
         </Typography>
         <Typography variant="body1" className="mb-8 text-lg">
-          Combined timeline view showing work experiences and key milestones.
-        </Typography>
-        <IntegratedTimeline
-          startYear={2006}
-          endYear={2026}
-          points={timelineData as IntegratedTimelinePoint[]}
-          companies={jobHistoryData as CompanyEmployment[]}
-        />
-      </Section>
-
-      <LineBreak />
-
-      <Section>
-        <Typography variant="h5" className="mb-4 font-bold">
-          Interests
-        </Typography>
-        <Typography variant="body1" className="mb-8 text-lg">
-          Pool/Billiards, Woodworking, and Family.
-          Smart Home Automation: Home Assistant, Hubitat, and Rasberry Pi.
-          Docker: Orbstack, Portainer, and tools.
-          Networking: Unifi
-
+          Pool/Billiards, Woodworking, and Family. Smart Home Automation: Home
+          Assistant, Hubitat, and Rasberry Pi. Docker: Orbstack, Portainer,
+          Traefik Networking: Unifi
         </Typography>
       </Section>
     </>

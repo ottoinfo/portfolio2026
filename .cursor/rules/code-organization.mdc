@@ -1,6 +1,6 @@
 ---
-description: 
-globs: 
+description:
+globs:
 alwaysApply: true
 ---
 # Code Organization and Structure
@@ -12,7 +12,7 @@ Adopt a clear and consistent directory structure to improve code maintainability
 src/
   app/ # Next App router components
   components/ # React components
-  constants/ # Global constants 
+  constants/ # Global constants
   hooks/ # Global hooks
   i18n/ # code specific to next-intl
   messages/ # translation strings
@@ -20,20 +20,10 @@ src/
   styles/ # css
   types/ # Global types
   utils/ # Global utils
-  
-## 1.1 Directory Structure For `src/app`
 
-This application uses i18n routing via [`next-intl`](https://next-intl.dev/). It has two route groups, `(loggedIn)` and `(loggedOut)` which are where all routes exist.
+## 1.1 Directory Structure For `src/components`
 
-src/
-  app/ # Next App router components
-    [locale]/ # Necessary for `next-intl`
-      (loggedIn)/
-      (loggedOut)/
-
-## 1.2 Directory Structure For `src/components`
-
-React components fall into 6 categories: 
+React components fall into 6 categories:
 
 src/
   components/
@@ -69,36 +59,23 @@ src/
 
 An example of this is `src/components/layout/Header`
 
-## 1.3 Directory Structure For `src/constants`
+## 1.2 Directory Structure For `src/constants`
 
 Any constants that are used across multiple files are considered "global" and should be added here. All global constants should be organized by domain.
 
-## 1.4 Directory Structure For 'src/hooks'
+## 1.3 Directory Structure For 'src/hooks'
 
 Any hooks that are used across multiple files are considered "global" and should be added here. All global hooks should be organized by domain.
 
-## 1.5 Directory Structure For `src/i18n`
-
-All files necessary for `next-intl` to work with Next.js go here. There are only a few files here that are rarely updated so there is no need for sub-directories.
-
-## 1.6 Directory Structure For `src/messages`
-`next-intl` translation strings
-
-All `next-intl` translation strings go in `src/messages/en`.
-
-## 1.7 Directory Structure For `src/queries`
-
-Any queries that are used in a `page.tsx` file goes here. All queries should be organized by domain.
-
-## 1.8 Directory Structure For `src/styles`
+## 1.4 Directory Structure For `src/styles`
 
 Any global styles go here. Most styling is handled via Material UI's `sx` prop.
 
-## 1.9 Directory Structure For `src/types`
+## 1.5 Directory Structure For `src/types`
 
 Any types that are used across multiple files are considered "global" and should be added here. All global types should be organized by domain.
 
-## 1.10 Directory Structure For `src/utils`
+## 1.6 Directory Structure For `src/utils`
 
 Any utils that are used across multiple files are considered "global" and should be added here. All global utils should be organized by domain.
 
@@ -109,4 +86,3 @@ Any utils that are used across multiple files are considered "global" and should
 -   **Utilities:** Use camelCase for utility file names (e.g., `formatPhone.ts`).
 -   **Tests:** Use the `.test.tsx` suffix for test files (e.g., `getFoo.test.tsx`). Do not create tests for React components.
 -   **Indexes**: `index.ts` should export the main entity contained within its parent folder.
-
