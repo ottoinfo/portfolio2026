@@ -68,7 +68,7 @@ export default function MainMenu() {
       className="nav hidden lg:flex flex-col grow"
       aria-label="In-page jump links"
     >
-      <ul className="flex flex-col pt-16 w-max h-full">
+      <ul className="flex flex-col pt-16 w-max h-full gap-4">
         <li>
           <MainMenuLink href="/about" className="flex items-center gap-2">
             <span

@@ -28,9 +28,9 @@ const darkTheme = createTheme({
       contrastText: dracula.background,
     },
     secondary: {
-      main: dracula.pink,
-      light: '#ff9fd3',
-      dark: '#ff59b9',
+      main: '#b0b0b0',
+      light: '#d0d0d0',
+      dark: '#909090',
       contrastText: dracula.background,
     },
     tertiary: {
@@ -87,6 +87,19 @@ const darkTheme = createTheme({
   },
   components: {
     ...muiTheme.components,
+    MuiLink: {
+      styleOverrides: {
+        root: {
+          color: dracula.foreground,
+          textDecoration: 'none',
+          '&:hover': {
+            color: dracula.foreground,
+            textDecoration: 'none',
+            opacity: 0.8,
+          },
+        },
+      },
+    },
     MuiTooltip: {
       styleOverrides: {
         tooltip: {
