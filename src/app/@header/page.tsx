@@ -1,21 +1,36 @@
 import { Typography } from "@mui/material";
 import dynamic from "next/dynamic";
+import IconLinks from "@/components/IconLinks";
 import Section from "@/components/Section";
 import constants from "@/constants";
 
 const ThemeToggle = dynamic(() => import("@/components/ThemeToggle"));
+const MainMenu = dynamic(() => import("@/components/MainMenu"));
 
 export default function Home() {
   return (
-    <Section component="header" className="text-center mt-10">
-      <Typography variant="h1" className="mb-4">
-        {constants.seoMetadata.title}
-      </Typography>
+    <Section component="header">
+      <div>
+        <Typography variant="h1">{constants.about.name}</Typography>
 
-      <Typography variant="body1" className="mb-8 text-lg">
-        {constants.about.name} | {constants.about.jobTitle} |{" "}
-        {constants.about.primarySkills}
-      </Typography>
+        <Typography variant="h2" className="py-2">
+          {constants.about.jobTitle}
+        </Typography>
+
+        <Typography>{constants.about.primarySkills}</Typography>
+
+        <Typography color="text.secondary">{constants.about.email}</Typography>
+
+        <Typography color="text.secondary">{constants.about.phone}</Typography>
+
+        {/* <Typography color="text.secondary">
+          {constants.about.location}
+        </Typography> */}
+      </div>
+
+      <MainMenu />
+
+      <IconLinks />
 
       <ThemeToggle />
     </Section>

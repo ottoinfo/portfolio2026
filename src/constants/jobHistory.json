@@ -149,9 +149,9 @@
   },
   {
     "companyName": "WireDrive",
-    "companyType": "Media Management & Collaboration Platform",
+    "companyType": "Media Management, SaaS",
     "role": "Senior Frontend Developer",
-    "description": "WireDrive is a media management and collaboration platform for agencies and production houses. Led the migration of the presentation layer from an Ember.js application to a React application using Webpack, Redux, Redux-Saga, and Immutable.js. The system enabled secure authentication, commenting, approval workflows, and asset downloads. Also developed an Electron desktop application for messaging and project tracking.",
+    "description": "WireDrive ( merged with MediaSilo ) was a media management and collaboration platform for agencies and production houses. Led the migration of the presentation layer from an Ember.js application to a React application using Webpack, Redux, Redux-Saga, and Immutable.js. The system enabled secure authentication, commenting, approval workflows, and asset downloads. Also developed an Electron desktop application for messaging and project tracking.",
     "tools": [],
     "work": [],
     "milestone": [],

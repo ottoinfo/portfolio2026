@@ -51,8 +51,6 @@ function calculateTimeAtCompany(company: CompanyEmployment): string {
 // Layout constants
 const EVENT_MIN_HEIGHT = 150;
 const Y_CONNECTOR_WIDTH = 16; // 4 times wider than before (vertical axis)
-const YEAR_FONT_SIZE = 18;
-const TITLE_FONT_SIZE = 24;
 const YEAR_OFFSET = 24; // Distance from vertical axis to year
 
 export default function Event({ align = "left", color, company }: EventProps) {
@@ -90,7 +88,6 @@ export default function Event({ align = "left", color, company }: EventProps) {
         variant="h5"
         fontWeight="bold"
         color={color}
-        fontSize={YEAR_FONT_SIZE}
       >
         {company.startYear}
       </Typography>
@@ -140,9 +137,7 @@ export default function Event({ align = "left", color, company }: EventProps) {
           }}
         />
         <Typography
-          className="flex m-0 p-0"
           variant="h4"
-          fontSize={TITLE_FONT_SIZE}
           color={color}
           textTransform="uppercase"
           align={isLeft ? "right" : "left"}
@@ -153,20 +148,18 @@ export default function Event({ align = "left", color, company }: EventProps) {
 
       {/* Role - Engineer | 3 years 2 months */}
       <Typography
-        variant="body2"
-        className="m-0 p-0 overflow-visible px-10 w-full"
+        variant="body1"
+        className="overflow-visible px-10 w-full"
         align={isLeft ? "right" : "left"}
-        color={theme.palette.text.secondary}
       >
         {company.role} | {calculateTimeAtCompany(company)}
       </Typography>
 
       {/* Description */}
       <Typography
-        variant="body3"
-        className="m-0 p-0 overflow-visible px-10 w-full"
+        variant="caption1"
+        className="overflow-visible px-10 w-full"
         align={isLeft ? "right" : "left"}
-        color={theme.palette.text.primary}
       >
         {company.description || "No description available."}
       </Typography>

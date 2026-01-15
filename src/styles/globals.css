@@ -1,6 +1,4 @@
 @import "tailwindcss";
-@tailwind base;
-@tailwind components;
 @tailwind utilities;
 
 @theme {
@@ -9,17 +7,56 @@
 }
 
 @layer base {
-
   html {
     @apply h-full;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    @media (min-width: 1200px) {
+      font-size: 16px;
+    }
   }
 
   body {
-    @apply h-full font-sans;
+    @apply w-full h-full font-sans overflow-x-hidden;
+  }
+
+  .layout {
+    @apply grid grid-cols-12 gap-10 px-5 lg:py-20 lg:px-20;
+  }
+
+  header {
+    @apply static col-span-12 lg:col-span-4 z-10 lg:sticky lg:top-20 lg:bottom-20 lg:max-h-[calc(100vh-(40*var(--spacing)))] lg:overflow-y-auto;
+  }
+
+  main {
+    @apply col-span-12 lg:col-span-8 lg:col-start-5;
+  }
+
+  h4::after,
+  h4::after {
+    content: "";
+    display: block;
+    width: 100px;
+    height: 1px;
+    background-color: var(--color-secondary);
   }
 
   #root {
     @apply h-full overflow-x-hidden;
+  }
+
+  /* ADA - Compliance */
+  .a11y-menu {
+    --offset: 20em;
+    --outline: 2px;
+    left: var(--outline);
+    list-style: none;
+    margin: 0;
+    position: absolute;
+    right: var(--outline);
+    top: calc(var(--offset) * -1);
+    width: calc(100% - var(--outline) * 2);
+    z-index: 1000;
   }
 
   /* Override Recharts tooltip animations to fade in instead of slide */
@@ -30,7 +67,8 @@
 
   /* Pulsating animation for timeline points */
   @keyframes pulse {
-    0%, 100% {
+    0%,
+    100% {
       transform: translate(-50%, -50%) scale(1);
       opacity: 1;
     }
@@ -60,7 +98,7 @@
   }
 
   .timeline-point-pulse::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 50%;
     left: 50%;
@@ -71,6 +109,4 @@
     animation: pulse-ring 2s ease-out infinite;
     pointer-events: none;
   }
-
 }
-

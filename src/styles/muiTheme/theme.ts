@@ -1,22 +1,22 @@
-import { formControlLabelClasses } from '@mui/material/FormControlLabel';
-import { outlinedInputClasses } from '@mui/material/OutlinedInput';
-import { createTheme } from '@mui/material/styles';
-import { typographyClasses } from '@mui/material/Typography';
-import colors from './colors';
-import screens from './screens';
-import typography from './typography';
+import { formControlLabelClasses } from "@mui/material/FormControlLabel";
+import { outlinedInputClasses } from "@mui/material/OutlinedInput";
+import { createTheme } from "@mui/material/styles";
+import { typographyClasses } from "@mui/material/Typography";
+import colors from "./colors";
+import screens from "./screens";
+import typography from "./typography";
 
 const { fontWeight, variants } = typography;
 
 const requiredAfter = {
   content: '""',
-  width: '6px',
-  height: '6px',
+  width: "6px",
+  height: "6px",
   background: colors.red[300],
-  display: 'inline-block',
-  marginBottom: '2px',
-  marginLeft: '6px',
-  borderRadius: '50%',
+  display: "inline-block",
+  marginBottom: "2px",
+  marginLeft: "6px",
+  borderRadius: "50%",
 };
 
 // To add more color groups to the palette, you'll need to update the type
@@ -79,7 +79,7 @@ const subTheme = createTheme({
     borderRadius: 8,
   },
   typography: {
-    fontFamily: 'inherit', // Allows MUI to inherit the Poppins font from the body
+    fontFamily: "inherit", // Allows MUI to inherit the Poppins font from the body
     fontWeightRegular: fontWeight.normal,
     fontWeightMedium: fontWeight.medium,
     fontWeightBold: fontWeight.semibold,
@@ -88,8 +88,11 @@ const subTheme = createTheme({
     h3: variants.h3,
     h4: variants.h4,
     h5: variants.h5,
+    subtitle1: variants.subtitle1,
     body1: variants.body1,
-    body2: variants.body2
+    body2: variants.body2,
+    caption1: variants.caption1,
+    caption2: variants.caption2,
   },
 });
 
@@ -101,12 +104,12 @@ const muiTheme = createTheme(subTheme, {
           color: colors.black,
           borderWidth: 1,
           padding: 12,
-          alignItems: 'center',
+          alignItems: "center",
         },
         action: {
           paddingTop: 0,
           marginRight: 0,
-          '.MuiIconButton-root': {
+          ".MuiIconButton-root": {
             padding: 0,
             svg: {
               height: 24,
@@ -117,7 +120,7 @@ const muiTheme = createTheme(subTheme, {
         message: {
           ...variants.body3,
           padding: 0,
-          '& a': variants.body3,
+          "& a": variants.body3,
         },
         filledWarning: {
           backgroundColor: colors.orange[100],
@@ -140,27 +143,27 @@ const muiTheme = createTheme(subTheme, {
     MuiAutocomplete: {
       styleOverrides: {
         hasPopupIcon: {
-          '.MuiOutlinedInput-root.MuiInputBase-sizeSmall': {
-            paddingRight: '30px !important',
+          ".MuiOutlinedInput-root.MuiInputBase-sizeSmall": {
+            paddingRight: "30px !important",
           },
         },
         inputRoot: {
-          padding: '5px',
+          padding: "5px",
         },
         input: {
-          padding: '5px',
+          padding: "5px",
         },
         listbox: {
           padding: 0,
-          '& .MuiAutocomplete-option': {
-            padding: '12px 10px',
+          "& .MuiAutocomplete-option": {
+            padding: "12px 10px",
           },
         },
         option: {
-          '& .MuiCheckbox-root': {
-            margin: '-9px 0 -9px -4px',
+          "& .MuiCheckbox-root": {
+            margin: "-9px 0 -9px -4px",
           },
-          '&.Mui-focused': {
+          "&.Mui-focused": {
             backgroundColor: colors.grey[100],
           },
         },
@@ -169,10 +172,10 @@ const muiTheme = createTheme(subTheme, {
     MuiBox: {
       styleOverrides: {
         root: {
-          padding: '12px',
-          [subTheme.breakpoints.down('md')]: {
-            margin: '8px 0',
-            minWidth: 'calc(100% - 16px)',
+          padding: "12px",
+          [subTheme.breakpoints.down("md")]: {
+            margin: "8px 0",
+            minWidth: "calc(100% - 16px)",
           },
         },
       },
@@ -185,133 +188,133 @@ const muiTheme = createTheme(subTheme, {
     MuiButton: {
       styleOverrides: {
         containedError: {
-          '&:hover': {
+          "&:hover": {
             backgroundColor: palette.error.light,
           },
         },
         root: {
-          borderRadius: '8px',
+          borderRadius: "8px",
           fontSize: variants.body1.fontSize,
           fontWeight: fontWeight.medium,
           lineHeight: 1.5,
-          letterSpacing: '0.15px',
-          textTransform: 'capitalize',
-          [subTheme.breakpoints.down('sm')]: {
-            minWidth: 'auto',
+          letterSpacing: "0.15px",
+          textTransform: "capitalize",
+          [subTheme.breakpoints.down("sm")]: {
+            minWidth: "auto",
           },
-          '&.Mui-disabled': {
-            cursor: 'not-allowed',
-            pointerEvents: 'auto',
+          "&.Mui-disabled": {
+            cursor: "not-allowed",
+            pointerEvents: "auto",
             backgroundColor: palette.grey[200],
             color: colors.grey[700],
           },
-          '&:hover&.Mui-disabled': {
+          "&:hover&.Mui-disabled": {
             color: colors.grey[700],
           },
           path: {
-            fill: 'currentColor !important',
+            fill: "currentColor !important",
           },
         },
         contained: {
-          boxShadow: 'none',
-          '& > *': {
+          boxShadow: "none",
+          "& > *": {
             fontWeight: fontWeight.medium,
           },
-          '&.Mui-disabled': {
+          "&.Mui-disabled": {
             color: colors.grey[600],
             backgroundColor: colors.grey[200],
           },
-          '&:hover': {
-            boxShadow: 'none',
+          "&:hover": {
+            boxShadow: "none",
           },
-          '&.Mui-disabled:hover': {
+          "&.Mui-disabled:hover": {
             backgroundColor: colors.grey[200],
           },
         },
         containedPrimary: {
           backgroundColor: palette.primary.main,
           color: palette.primary.contrastText,
-          '& path': {
+          "& path": {
             fill: palette.primary.contrastText,
           },
-          '&:hover': {
+          "&:hover": {
             backgroundColor: palette.primary.light,
           },
-          '&:focus': {
+          "&:focus": {
             backgroundColor: palette.primary.light,
           },
-          '&:active': {
+          "&:active": {
             backgroundColor: palette.primary.dark,
           },
         },
         containedSecondary: {
           backgroundColor: palette.secondary.main,
           color: palette.secondary.contrastText,
-          '& path': {
+          "& path": {
             fill: palette.secondary.contrastText,
           },
-          '&:hover': {
+          "&:hover": {
             backgroundColor: palette.secondary.light,
           },
-          '&:focus': {
+          "&:focus": {
             backgroundColor: palette.secondary.light,
           },
-          '&:active': {
+          "&:active": {
             backgroundColor: palette.secondary.dark,
           },
         },
         sizeSmall: {
-          padding: '8px 16px',
+          padding: "8px 16px",
         },
         sizeMedium: {
-          padding: '12px 24px',
+          padding: "12px 24px",
         },
         sizeLarge: {
-          padding: '14px 32px',
+          padding: "14px 32px",
         },
         textSizeSmall: {
-          padding: '10px 16px',
+          padding: "10px 16px",
         },
         textSizeMedium: {
-          padding: '12px 24px',
+          padding: "12px 24px",
         },
         textSizeLarge: {
-          padding: '14px 32px',
+          padding: "14px 32px",
         },
         text: {
-          padding: '18px 12px',
-          '&:disabled': {
+          padding: "18px 12px",
+          "&:disabled": {
             color: colors.grey[600],
-            backgroundColor: 'transparent',
-            '& path': {
+            backgroundColor: "transparent",
+            "& path": {
               fill: colors.grey[600],
             },
           },
-          '&.Mui-disabled:hover': {
-            backgroundColor: 'transparent',
+          "&.Mui-disabled:hover": {
+            backgroundColor: "transparent",
           },
         },
         textPrimary: {
           color: palette.tertiary.main,
-          '& path': {
+          "& path": {
             fill: palette.tertiary.main,
           },
-          '&:hover': {
-            backgroundColor: 'transparent',
+          "&:hover": {
+            backgroundColor: "transparent",
             color: palette.tertiary.light,
-            '& path': {
+            "& path": {
               fill: palette.tertiary.light,
             },
           },
-          '&:focus': {
+          "&:focus": {
             color: palette.tertiary.light,
-            '& path': {
+            "& path": {
               fill: palette.tertiary.light,
             },
           },
-          '&:active': {
+          "&:active": {
             color: palette.tertiary.dark,
-            '& path': {
+            "& path": {
               fill: palette.tertiary.dark,
             },
           },
@@ -321,10 +324,10 @@ const muiTheme = createTheme(subTheme, {
     MuiCheckbox: {
       styleOverrides: {
         root: {
-          '&.Mui-checked': {
+          "&.Mui-checked": {
             color: colors.teal[300],
           },
-          '&.Mui-disabled': {
+          "&.Mui-disabled": {
             color: colors.grey[200],
           },
         },
@@ -336,9 +339,9 @@ const muiTheme = createTheme(subTheme, {
     MuiDialog: {
       styleOverrides: {
         paper: {
-          [subTheme.breakpoints.down('sm')]: {
-            margin: '8px',
-            maxHeight: 'calc(100% - 16px)',
+          [subTheme.breakpoints.down("sm")]: {
+            margin: "8px",
+            maxHeight: "calc(100% - 16px)",
           },
         },
       },
@@ -349,13 +352,13 @@ const muiTheme = createTheme(subTheme, {
       },
       styleOverrides: {
         root: {
-          display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'flex-start',
-          flexDirection: 'column',
-          padding: '24px',
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "flex-start",
+          flexDirection: "column",
+          padding: "24px",
 
-          [subTheme.breakpoints.up('sm')]: {
+          [subTheme.breakpoints.up("sm")]: {
             /**
              * When there is a submit and cancel button, they are intended
              * to be rendered in this order:
@@ -372,24 +375,24 @@ const muiTheme = createTheme(subTheme, {
              * style will have them render like so:
              * |            [ Cancel ] [ Submit ] |
              */
-            flexDirection: 'row-reverse',
-            padding: '16px',
+            flexDirection: "row-reverse",
+            padding: "16px",
           },
 
-          '& .MuiButton-root': {
+          "& .MuiButton-root": {
             lineHeight: 1.5,
-            fontSize: '1rem',
-            width: '100%',
+            fontSize: "1rem",
+            width: "100%",
 
-            [subTheme.breakpoints.up('sm')]: {
-              width: 'auto',
+            [subTheme.breakpoints.up("sm")]: {
+              width: "auto",
             },
           },
         },
         spacing: {
-          marginLeft: '8px',
-          [subTheme.breakpoints.down('sm')]: {
-            marginLeft: '0',
+          marginLeft: "8px",
+          [subTheme.breakpoints.down("sm")]: {
+            marginLeft: "0",
           },
         },
       },
@@ -400,13 +403,13 @@ const muiTheme = createTheme(subTheme, {
       },
       styleOverrides: {
         root: {
-          padding: '24px',
-          scrollbarWidth: 'none',
-          msOverflowStyle: 'none',
-          '::WebkitScrollbar': 'none',
+          padding: "24px",
+          scrollbarWidth: "none",
+          msOverflowStyle: "none",
+          "::WebkitScrollbar": "none",
         },
         dividers: {
-          padding: '24px',
+          padding: "24px",
         },
       },
     },
@@ -414,14 +417,14 @@ const muiTheme = createTheme(subTheme, {
       styleOverrides: {
         root: {
           ...variants.h3,
-          display: 'flex',
-          alignItems: 'baseline',
-          justifyContent: 'space-between',
+          display: "flex",
+          alignItems: "baseline",
+          justifyContent: "space-between",
           flexShrink: 1,
-          padding: '16px',
-          [subTheme.breakpoints.up('sm')]: {
+          padding: "16px",
+          [subTheme.breakpoints.up("sm")]: {
             ...variants.h2,
-            padding: '24px',
+            padding: "24px",
           },
           [`&.${typographyClasses.h5}`]: {
             ...variants.h5,
@@ -433,10 +436,10 @@ const muiTheme = createTheme(subTheme, {
       styleOverrides: {
         root: {
           [`&.Mui-required .${formControlLabelClasses.asterisk}`]: {
-            display: 'none',
+            display: "none",
           },
-          '&.Mui-required::after': requiredAfter,
-          '&.Mui-error': {
+          "&.Mui-required::after": requiredAfter,
+          "&.Mui-error": {
             color: colors.red[300],
           },
         },
@@ -445,7 +448,7 @@ const muiTheme = createTheme(subTheme, {
     MuiIconButton: {
       styleOverrides: {
         root: {
-          '&.Mui-focusVisible': {
+          "&.Mui-focusVisible": {
             outline: `1px solid ${colors.teal[300]}`,
           },
         },
@@ -454,17 +457,17 @@ const muiTheme = createTheme(subTheme, {
     MuiInputLabel: {
       styleOverrides: {
         root: {
-          transform: 'translate(14px, 12px) scale(1)',
-          '&.Mui-focused': {
+          transform: "translate(14px, 12px) scale(1)",
+          "&.Mui-focused": {
             color: colors.teal[300],
           },
-          '&.Mui-required span': {
-            display: 'none',
+          "&.Mui-required span": {
+            display: "none",
           },
-          '&.Mui-required::after': requiredAfter,
+          "&.Mui-required::after": requiredAfter,
         },
         shrink: {
-          transform: 'translate(14px, -9px) scale(0.75)',
+          transform: "translate(14px, -9px) scale(0.75)",
         },
       },
     },
@@ -481,10 +484,10 @@ const muiTheme = createTheme(subTheme, {
             },
         },
         input: {
-          padding: '12.5px 12px',
+          padding: "12.5px 12px",
 
-          '&.Mui-disabled': {
-            cursor: 'not-allowed !important',
+          "&.Mui-disabled": {
+            cursor: "not-allowed !important",
           },
         },
         inputMultiline: {
@@ -494,18 +497,18 @@ const muiTheme = createTheme(subTheme, {
     },
     MuiLink: {
       defaultProps: {
-        underline: 'none',
+        underline: "none",
       },
       styleOverrides: {
         root: {
           ...variants.body1,
           color: palette.tertiary.main,
-          cursor: 'pointer',
-          textTransform: 'initial',
-          '&:hover': { color: palette.tertiary.light },
-          '&:focus': { color: palette.tertiary.light },
-          '&:active': { color: palette.tertiary.dark },
-          '&:disabled': { color: palette.grey[500] },
+          cursor: "pointer",
+          textTransform: "initial",
+          "&:hover": { color: palette.tertiary.light },
+          "&:focus": { color: palette.tertiary.light },
+          "&:active": { color: palette.tertiary.dark },
+          "&:disabled": { color: palette.grey[500] },
           [`&.${typographyClasses.h3}`]: {
             ...variants.h3,
           },
@@ -515,14 +518,14 @@ const muiTheme = createTheme(subTheme, {
     MuiTooltip: {
       defaultProps: {
         arrow: true,
-        placement: 'top',
+        placement: "top",
       },
       styleOverrides: {
         tooltip: {
           backgroundColor: colors.black,
-          borderRadius: '4px',
-          fontSize: '12px',
-          '&.MuiTooltip-light': {
+          borderRadius: "4px",
+          fontSize: "12px",
+          "&.MuiTooltip-light": {
             backgroundColor: colors.white,
             boxShadow: `0 4px 12px 0 rgba(0, 0, 0, 0.25)`,
             color: colors.black,
@@ -530,12 +533,12 @@ const muiTheme = createTheme(subTheme, {
         },
         arrow: {
           color: colors.black,
-          '.MuiTooltip-light &': {
+          ".MuiTooltip-light &": {
             color: colors.white,
           },
         },
         tooltipPlacementBottom: {
-          margin: '6px 0',
+          margin: "6px 0",
         },
       },
     },
