@@ -4,7 +4,7 @@
  * https://developers.google.com/web/updates/2016/04/intersectionobserver
  * Need a Polyfill for IE -> https://caniuse.com/#feat=intersectionobserver
  */
-import { useState, useEffect, RefObject } from "react";
+import { useState, useEffect, useRef, useCallback, RefObject } from "react";
 
 function buildThresholdList() {
   const thresholds = [];
@@ -24,39 +24,47 @@ const options = {
   rootMargin: "0px",
   threshold: buildThresholdList(),
 };
-export default (refElement: RefObject<HTMLDivElement> | null | undefined) => {
-  const [isFeatureAvailable, setIsFeatureAvailable] = useState(false);
+export default function useOnScreen(
+  refElement: RefObject<HTMLDivElement> | null | undefined
+) {
+  const [isFeatureAvailable] = useState(
+    typeof IntersectionObserver !== "undefined"
+  );
+  const isSetupRef = useRef(false);
   const [isSetup, setIsSetup] = useState(false);
   const [isViewable, setIsViewable] = useState(false);
   const [direction, setDirection] = useState("down");
   const [intersectionRatio, setIntersectionRatio] = useState(0);
 
-  function handleIntersect(
-    entries: IntersectionObserverEntry[],
-    observer: IntersectionObserver
-  ) {
-    entries.forEach((entry: IntersectionObserverEntry) => {
-      // Convert from 0-1 to Percentage 0-100
-      const percentage = Math.round(entry.intersectionRatio * 100);
-      setIsViewable(percentage > 0);
-      setDirection(percentage >= intersectionRatio ? "up" : "down"); // TODO - try to get working
+  const handleIntersect = useCallback(
+    (entries: IntersectionObserverEntry[]) => {
+      entries.forEach((entry: IntersectionObserverEntry) => {
+        // Convert from 0-1 to Percentage 0-100
+        const percentage = Math.round(entry.intersectionRatio * 100);
+        setIsViewable(percentage > 0);
+        setDirection(percentage >= intersectionRatio ? "up" : "down"); // TODO - try to get working
 
-      setIntersectionRatio(percentage);
-    });
-  }
+        setIntersectionRatio(percentage);
+      });
+    },
+    [intersectionRatio]
+  );
 
   useEffect(() => {
-    setIsFeatureAvailable(typeof IntersectionObserver !== "undefined");
     const element = refElement ? refElement.current : null;
 
     if (element && typeof IntersectionObserver !== "undefined") {
-      if (!isSetup) {
+      if (!isSetupRef.current) {
         const observer = new IntersectionObserver(handleIntersect, options);
         observer.observe(element);
-        setIsSetup(true);
+        isSetupRef.current = true;
+        // Update state asynchronously to avoid synchronous setState in effect
+        queueMicrotask(() => {
+          setIsSetup(true);
+        });
       }
     }
-  });
+  }, [refElement, handleIntersect]);
   return {
     direction,
     intersectionRatio,
@@ -64,4 +72,4 @@ export default (refElement: RefObject<HTMLDivElement> | null | undefined) => {
     isSetup,
     isViewable,
   };
-};
+}

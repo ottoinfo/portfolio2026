@@ -1,6 +1,6 @@
 'use client';
 
-import { Box, Typography, useTheme } from '@mui/material';
+import { Box, useTheme } from '@mui/material';
 import classnames from 'classnames';
 import { useMemo } from 'react';
 import { jobHistoryData } from "@/constants";
@@ -10,9 +10,6 @@ import Event from './Event';
 type VerticalTimelineProps = {
   className?: string;
 };
-
-// Layout constants;
-const PATH_WIDTH = 16;
 
 export default function VerticalTimeline({
   className,

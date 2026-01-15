@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { ReactNode } from "react";
-import AppThemeProvider from "@/styles/muiTheme/index";
-import "@/styles/globals.css";
 import Section from "@/components/Section";
 import { OnScreenProvider } from "@/components/Section/OnScreenProvider";
 import constants from "@/constants";
+import AppThemeProvider from "@/styles/muiTheme/index";
+import "@/styles/globals.css";
 
 const font = Inter({
   display: "swap",

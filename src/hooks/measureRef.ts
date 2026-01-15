@@ -1,41 +1,53 @@
 /* https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverEntry/contentRect */
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef, RefObject } from "react";
 
-let observer
-
-const useMeasureRef = (refElement: Record<string, any>) => {
-  const [isSetup, setIsSetup] = useState(false)
+const useMeasureRef = (
+  refElement: RefObject<HTMLElement> | null | undefined
+) => {
+  const [isSetup, setIsSetup] = useState(false);
   const [dimensions, setDimensions] = useState({
     width: 0,
     height: 0,
-  })
+  });
+  const observerRef = useRef<ResizeObserver | null>(null);
+  const isSetupRef = useRef(false);
 
-  function handleResize(entries) {
-    entries.forEach((entry: Record<string, any>) => {
+  function handleResize(entries: ResizeObserverEntry[]) {
+    entries.forEach((entry: ResizeObserverEntry) => {
       // Currently we don't want to deal with Padding/Margin
-      const { height, width } = entry.contentRect
+      const { height, width } = entry.contentRect;
       setDimensions({
         height,
         width,
-      })
-    })
+      });
+    });
   }
 
   useEffect(() => {
-    const element = refElement ? refElement.current : null
+    const element = refElement ? refElement.current : null;
 
-    if (element) {
-      if (!isSetup) {
-        observer = new ResizeObserver(handleResize)
-        observer.observe(element)
-        setIsSetup(true)
+    if (element && !isSetupRef.current) {
+      observerRef.current = new ResizeObserver(handleResize);
+      observerRef.current.observe(element);
+      isSetupRef.current = true;
+      // Update state asynchronously to avoid synchronous setState in effect
+      queueMicrotask(() => {
+        setIsSetup(true);
+      });
+    }
+
+    return () => {
+      if (observerRef.current) {
+        observerRef.current.disconnect();
+        observerRef.current = null;
+        isSetupRef.current = false;
       }
-    } // Cleanup
-  })
+    };
+  }, [refElement]);
   return {
     isSetup,
     ...dimensions,
-  }
-}
+  };
+};
 
-export default useMeasureRef
+export default useMeasureRef;
