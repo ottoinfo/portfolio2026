@@ -5,18 +5,20 @@ import OnScreen from "./OnScreen";
 
 type Props = {
   children: ReactNode;
-  id?: string;
   className?: string;
   component?: ElementType;
+  id?: string;
   onScreen?: boolean;
+  role?: string;
 };
 
 export default function Section({
   children,
-  id,
   className,
-  onScreen = false,
   component = "section",
+  id,
+  onScreen = false,
+  role,
 }: Props) {
   if (onScreen) {
     return (
@@ -25,6 +27,7 @@ export default function Section({
           className={classnames("flex flex-col w-full", className)}
           component={component}
           id={id}
+          role={role}
         >
           {children}
         </Box>

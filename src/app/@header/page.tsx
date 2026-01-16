@@ -11,9 +11,20 @@ export default function Home() {
   return (
     <Section component="header">
       <div>
-        <Typography variant="h1">{constants.about.name}</Typography>
+        <Typography
+          role="banner"
+          aria-label={constants.about.name}
+          variant="h1"
+        >
+          {constants.about.name}
+        </Typography>
 
-        <Typography variant="h2" className="py-2">
+        <Typography
+          role="banner"
+          aria-label={constants.about.jobTitle}
+          variant="h2"
+          className="py-2"
+        >
           {constants.about.jobTitle}
         </Typography>
 

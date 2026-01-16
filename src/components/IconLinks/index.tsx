@@ -18,47 +18,62 @@ function DockerIcon(props: SvgIconProps) {
 
 export default function IconLinks() {
   return (
-    <Box className="mt-4 flex gap-4">
-      <Link
-        href={constants.links.linkedInLink}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="hover:underline flex items-center gap-1"
-        aria-label={constants.links.linkedIn}
-        title={constants.links.linkedIn}
-      >
-        <LinkedInIcon fontSize="small" />
-      </Link>
-      <Link
-        href={constants.links.githubLink}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="hover:underline flex items-center gap-1"
-        aria-label={constants.links.github}
-        title={constants.links.github}
-      >
-        <GitHubIcon fontSize="small" />
-      </Link>
-      <Link
-        href={constants.links.githubPortfolioLink}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="hover:underline flex items-center gap-1"
-        aria-label={constants.links.githubPortfolio}
-        title={constants.links.githubPortfolio}
-      >
-        <WorkIcon fontSize="small" />
-      </Link>
-      <Link
-        href={constants.links.githubDocker}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="hover:underline flex items-center gap-1"
-        aria-label={constants.links.githubDocker}
-        title={constants.links.githubDocker}
-      >
-        <DockerIcon fontSize="small" />
-      </Link>
+    <Box
+      role="navigation"
+      aria-label="Outside links to Linked In and GitHub"
+      component="nav"
+      className="mt-4"
+    >
+      <Box component="ul" className="flex gap-4 list-none p-0 m-0">
+        <Box component="li">
+          <Link
+            href={constants.links.linkedInLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:underline flex items-center gap-1"
+            aria-label={constants.links.linkedIn}
+            title={constants.links.linkedIn}
+          >
+            <LinkedInIcon fontSize="small" />
+          </Link>
+        </Box>
+        <Box component="li">
+          <Link
+            href={constants.links.githubLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:underline flex items-center gap-1"
+            aria-label={constants.links.github}
+            title={constants.links.github}
+          >
+            <GitHubIcon fontSize="small" />
+          </Link>
+        </Box>
+        <Box component="li">
+          <Link
+            href={constants.links.githubPortfolioLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:underline flex items-center gap-1"
+            aria-label={constants.links.githubPortfolio}
+            title={constants.links.githubPortfolio}
+          >
+            <WorkIcon fontSize="small" />
+          </Link>
+        </Box>
+        <Box component="li">
+          <Link
+            href={constants.links.githubDocker}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:underline flex items-center gap-1"
+            aria-label={constants.links.githubDocker}
+            title={constants.links.githubDocker}
+          >
+            <DockerIcon fontSize="small" />
+          </Link>
+        </Box>
+      </Box>
     </Box>
   );
 }

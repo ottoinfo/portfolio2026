@@ -59,6 +59,29 @@
     z-index: 1000;
   }
 
+  .a11y-menu a {
+    display: inline-block;
+    padding: 0.5em 1em;
+    background-color: transparent;
+    color: transparent;
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+  }
+
+  .a11y-menu a:focus {
+    top: var(--outline);
+    background-color: var(--color-background, #fff);
+    color: var(--color-text, #000);
+    border: 2px solid currentColor;
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    position: absolute;
+    left: var(--outline);
+    right: var(--outline);
+    width: calc(100% - var(--outline) * 2);
+    z-index: 1001;
+  }
+
   /* Override Recharts tooltip animations to fade in instead of slide */
   .recharts-tooltip-wrapper {
     transition: opacity 1s ease-in-out !important;

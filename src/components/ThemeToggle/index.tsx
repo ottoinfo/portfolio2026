@@ -54,6 +54,7 @@ export default function ThemeToggle() {
     <>
       <Tooltip title={getTooltipText()}>
         <IconButton
+          id="theme-menu-button"
           onClick={handleClick}
           sx={{
             position: 'fixed',
