@@ -3,6 +3,7 @@ description:
 globs:
 alwaysApply: true
 ---
+
 # Code Organization and Structure
 
 ## 1 Directory Structure Best Practices
@@ -10,52 +11,51 @@ alwaysApply: true
 Adopt a clear and consistent directory structure to improve code maintainability and collaboration. A common approach is to organize code by feature or domain.
 
 src/
-  app/ # Next App router components
-  components/ # React components
-  constants/ # Global constants
-  hooks/ # Global hooks
-  i18n/ # code specific to next-intl
-  messages/ # translation strings
-  queries/ # Relay queries
-  styles/ # css
-  types/ # Global types
-  utils/ # Global utils
+app/ # Next App router components
+components/ # React components
+constants/ # Global constants
+hooks/ # Global hooks
+i18n/ # code specific to next-intl
+messages/ # translation strings
+queries/ # Relay queries
+styles/ # css
+types/ # Global types
+utils/ # Global utils
 
 ## 1.1 Directory Structure For `src/components`
 
 React components fall into 6 categories:
 
 src/
-  components/
-    display/ # components for display purposes
-    feedback/ # components for providing feedback to the user
-    inputs/ # components for custom form inputs
-    layout/ # components for layout purposes
-    navigation/ # components for navigation
-    utils/ # components that allow for users to perform a task, such as a form or dialog
+components/
+display/ # components for display purposes
+feedback/ # components for providing feedback to the user
+inputs/ # components for custom form inputs
+layout/ # components for layout purposes
+navigation/ # components for navigation
+utils/ # components that allow for users to perform a task, such as a form or dialog
 
 A React component can be a single file `.tsx` file. A React component can also be made up of multiple components, constants, hooks, types, or utils. When a component benefits from being broken up into multiple files, using the following structure in that file's folder:
 
 src/
-  components/
-    [domainName]/[ComponentName]/
-      index.ts # Component implementation
-      index.module.css # Component-specific styles (CSS Modules)
-      components/
-        [ComponentName].tsx  # Component implementation
-        [ComponentName].module.css # Component-specific styles (CSS Modules)
-      hooks/ # Custom hooks for [ComponentName]
-        use[MyHook].ts # hook implementation
-        use[MyHook].test.ts # hook tests
-      constants/ # Constants used internally by the component that need to shared with other components, hooks, utils, etc
-        [ConstantName].ts # PascalCase named constant
-      queries/ # Custom queries for [ComponentName]
-        [ComponentQuery].ts
-      types/ # Custom types for [ComponentName]
-        [ComponentType].ts
-      utils/ # Custom utils for [ComponentName]
-        [componentUtil].ts # util implementation
-        [componentUtil].test.ts # util tests
+components/
+[domainName]/[ComponentName]/
+index.tsx # Main component implementation
+index.module.css # Component-specific styles (CSS Modules, optional)
+[SubComponent].tsx # Sub-components used by the main component (placed directly in folder)
+[SubComponent].module.css # Sub-component styles (optional)
+hooks/ # Custom hooks for [ComponentName]
+use[MyHook].ts # hook implementation
+use[MyHook].test.ts # hook tests
+constants/ # Constants used internally by the component that need to shared with other components, hooks, utils, etc
+[ConstantName].ts # PascalCase named constant
+queries/ # Custom queries for [ComponentName]
+[ComponentQuery].ts
+types/ # Custom types for [ComponentName]
+[ComponentType].ts
+utils/ # Custom utils for [ComponentName]
+[componentUtil].ts # util implementation
+[componentUtil].test.ts # util tests
 
 An example of this is `src/components/layout/Header`
 
@@ -81,8 +81,8 @@ Any utils that are used across multiple files are considered "global" and should
 
 ## 2 File Naming Conventions
 
--   **Components:** Use PascalCase for component file names (e.g., `MyButton.tsx`).
--   **Styles:** Use `sx` prop for custom styles. If a CSS file is needed, use camelCase for style file names (e.g., `myButton.module.css`).  Prefer `sx` prop.
--   **Utilities:** Use camelCase for utility file names (e.g., `formatPhone.ts`).
--   **Tests:** Use the `.test.tsx` suffix for test files (e.g., `getFoo.test.tsx`). Do not create tests for React components.
--   **Indexes**: `index.ts` should export the main entity contained within its parent folder.
+- **Components:** Use PascalCase for component file names (e.g., `MyButton.tsx`).
+- **Styles:** Use `sx` prop for custom styles. If a CSS file is needed, use camelCase for style file names (e.g., `myButton.module.css`). Prefer `sx` prop.
+- **Utilities:** Use camelCase for utility file names (e.g., `formatPhone.ts`).
+- **Tests:** Use the `.test.tsx` suffix for test files (e.g., `getFoo.test.tsx`). Do not create tests for React components.
+- **Indexes**: `index.tsx` (for React components) or `index.ts` (for non-React modules) should export the main entity contained within its parent folder.

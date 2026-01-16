@@ -1,0 +1,30 @@
+---
+description: Enforces ADA and WCAG compliance best practices in all relevant code.
+globs: ["*.html", "*.tsx", "*.jsx", "*.vue"]
+alwaysApply: true
+---
+
+# Accessibility (ADA/WCAG) Rules
+
+The AI agent must follow the Web Content Accessibility Guidelines (WCAG) 2.1 AA standard for all generated code.
+
+## General Principles
+
+- **Semantic HTML**: Always use semantic HTML elements (`<button>`, `<nav>`, `<main>`, etc.) instead of generic `<div>` or `<span>` where appropriate to enhance screen reader compatibility.
+- **Keyboard Navigability**: Ensure all interactive elements (buttons, links, form controls) are fully keyboard-navigable and have a visible focus indicator.
+- **Color Contrast**: Maintain sufficient color contrast for all text and interactive elements to meet WCAG AA standards (minimum contrast ratio of 4.5:1).
+- **ARIA Attributes**: Use ARIA attributes judiciously and correctly to provide necessary context for complex widgets, but prefer native semantic HTML when possible (the "first rule of ARIA").
+
+## Specific Rules
+
+- **Images**: All images and non-text content must have descriptive `alt` attributes. If an image is purely decorative, use `alt=""`.
+  - ✅ GOOD: `<img src="logo.png" alt="Company Logo">`
+  - ❌ BAD: `<img src="logo.png">`
+- **Form Labels**: All form inputs must have associated `<label>` elements, linked using the `for` and `id` attributes.
+  - ✅ GOOD: `<label htmlFor="email">Email</label><input type="email" id="email">`
+  - ❌ BAD: `<input type="email" placeholder="Email">`
+- **Link Text**: Link text should be descriptive of the destination, not generic text like "click here" or "learn more".
+  - ✅ GOOD: `Read more about [WCAG guidelines](www.w3.org)`
+  - ❌ BAD: `WCAG guidelines are available, [click here](www.w3.org)`
+- **Headings**: Use a logical and hierarchical heading structure (`<h1>` through `<h6>`) to organize content. Do not skip heading levels.
+- **Testing**: When generating tests (e.g., using Cypress or Playwright), include accessibility testing steps using libraries like `cypress-axe` or `playwright-axe`.

@@ -31,9 +31,18 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={font.className}>
-        <ul className="a11y-menu">
+        <ul
+          aria-label="Skip To Content"
+          role="navigation"
+          className="a11y-menu"
+        >
           <li>
-            <a href="#main-content">Skip to main content</a>
+            <a
+              aria-label="Skip To Content, shortcut Option plus 0"
+              href="#main-content"
+            >
+              Skip to main content
+            </a>
           </li>
         </ul>
 
@@ -42,6 +51,7 @@ export default function RootLayout({
             <div className="layout">
               {header}
               <Section
+                aria-role="main"
                 id="main-content"
                 component="main"
                 className="w-full flex flex-col min-h-screen"

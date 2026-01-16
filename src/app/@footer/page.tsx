@@ -4,7 +4,11 @@ import constants from "@/constants";
 
 export default function Footer() {
   return (
-    <Section component="footer" className="pt-10 lg:pt-20 text-center">
+    <Section
+      role="contentinfo"
+      component="footer"
+      className="pt-10 lg:pt-20 text-center"
+    >
       <Typography variant="caption1" className="text-center">
         © {new Date().getFullYear()} {constants.about.name}.
       </Typography>

@@ -5,20 +5,49 @@ import { useEffect } from "react";
 import { useOnScreenContext } from "@/components/Section/OnScreenProvider";
 import MainMenuLink from "./MainMenuLink";
 
+const myCallbackFunction = (
+  element: HTMLElement | null,
+  callback: () => void
+) => {
+  console.log("Scroll has finished!");
+  // Manage focus for accessibility
+  element?.setAttribute("tabindex", "-1");
+  element?.focus();
+
+  // Remove tabindex after blur to avoid tab order issues
+  element?.addEventListener(
+    "blur",
+    () => {
+      element?.removeAttribute("tabindex");
+    },
+    { once: true }
+  );
+  document.documentElement.removeEventListener("scrollend", callback);
+};
+
 const scrollTo = (id: string) => {
   if (!id) return;
-  const element = document.getElementById(id);
 
-  if (!element || id === "about" || id === "top") {
-    return window.scrollTo({
+  if (id === "about" || id === "top") {
+    const element = document.getElementById("about");
+    window.scrollTo({
       top: 0,
       behavior: "smooth",
     });
-  }
+    const scrollEndCallback = () =>
+      myCallbackFunction(element, scrollEndCallback);
+    document.documentElement.addEventListener("scrollend", scrollEndCallback);
+  } else {
+    const element = document.getElementById(id);
+    if (!element) return;
+    const scrollEndCallback = () =>
+      myCallbackFunction(element, scrollEndCallback);
+    document.documentElement.addEventListener("scrollend", scrollEndCallback);
 
-  return element?.scrollIntoView({
-    behavior: "smooth",
-  });
+    element?.scrollIntoView({
+      behavior: "smooth",
+    });
+  }
 };
 
 const calculateLineWidth = (
@@ -67,10 +96,15 @@ export default function MainMenu() {
     <nav
       className="nav hidden lg:flex flex-col grow"
       aria-label="In-page jump links"
+      role="navigation"
     >
       <ul className="flex flex-col pt-16 w-max h-full gap-4">
         <li>
-          <MainMenuLink href="/about" className="flex items-center gap-2">
+          <MainMenuLink
+            href="/about"
+            className="flex items-center gap-2"
+            aria-label="Navigate to About section"
+          >
             <span
               className="h-px bg-current transition-all duration-300"
               style={{
@@ -83,7 +117,11 @@ export default function MainMenu() {
         </li>
 
         <li>
-          <MainMenuLink href="/timeline" className="flex items-center gap-2">
+          <MainMenuLink
+            href="/timeline"
+            className="flex items-center gap-2"
+            aria-label="Navigate to Timeline section"
+          >
             <span
               className="h-px bg-current transition-all duration-300"
               style={{
@@ -96,7 +134,11 @@ export default function MainMenu() {
         </li>
 
         <li>
-          <MainMenuLink href="/personal" className="flex items-center gap-2">
+          <MainMenuLink
+            href="/personal"
+            className="flex items-center gap-2"
+            aria-label="Navigate to Personal and Interests section"
+          >
             <span
               className="h-px bg-current transition-all duration-300"
               style={{
