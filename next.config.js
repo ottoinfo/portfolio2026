@@ -4,16 +4,18 @@ const { withSentryConfig } = require("@sentry/nextjs");
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
-  allowedDevOrigins: ["ottoinfo.local", "*.ottoinfo.local", "*.orb.local", "172.91.90.2"],
-  eslint: { ignoreDuringBuilds: true },
+  allowedDevOrigins: [
+    "ottoinfo.local",
+    "*.ottoinfo.local",
+    "*.orb.local",
+    "172.91.90.2",
+  ],
+  // eslint: { ignoreDuringBuilds: true },
   typescript: { ignoreBuildErrors: true },
-  experimental: {
-    instrumentationHook: true,
-  },
   webpack(config) {
     // Grab the existing rule that handles SVG imports
     const fileLoaderRule = config.module.rules.find((rule) =>
-      rule.test?.test?.(".svg")
+      rule.test?.test?.(".svg"),
     );
 
     config.module.rules.push(
@@ -31,7 +33,7 @@ const nextConfig = {
           ? { not: [...(fileLoaderRule.resourceQuery.not || []), /url/] }
           : undefined, // exclude if *.svg?url
         use: ["@svgr/webpack"],
-      }
+      },
     );
 
     // Modify the file loader rule to ignore *.svg, since we have it handled now.
@@ -42,7 +44,7 @@ const nextConfig = {
 };
 
 // Check if the application is running in 'development' mode
-if (process.env.NODE_ENV === 'development') {
+if (process.env.NODE_ENV === "development") {
   // If in development, export the standard Next.js config without the Sentry wrapper
   module.exports = nextConfig;
 } else {
@@ -86,5 +88,3 @@ if (process.env.NODE_ENV === 'development') {
     },
   });
 }
-
-

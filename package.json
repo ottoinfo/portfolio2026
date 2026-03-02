@@ -6,13 +6,22 @@
     "node": ">=25.0.0"
   },
   "scripts": {
-    "dev": "next dev",
+    "prebuild": "yarn clean:start",
     "build": "next build",
-    "start": "next start",
+    "dev": "yarn install --frozen-lockfile && node --trace-warnings server",
+    "dev:server": "ts-node src/server/index.ts",
+    "lint": "eslint --max-warnings=0 \"src/**/*.{js,ts,tsx}\"",
+    "clean:start": "yarn install --frozen-lockfile && yarn clean:next",
+    "clean:next": "rm -rf .next/*",
+    "clean:yarn": "rm -rf node_modules/ && rm yarn.lock",
+    "start": "./.scripts/startNode.sh",
+    "start:node": "node -r ts-node/register --env-file=dev.env src/server/index.ts",
+    "prestart:nodemon": "yarn clean:start",
+    "start:nodemon": "nodemon --trace-warnings --trace-deprecation server",
+    "start:nodemon:debug": "nodemon --inspect=0.0.0.0:9229 --env-file=dev.env --signal SIGINT --nolazy --trace-warnings --trace-deprecation server",
     "tailwind-viewer": "npm run compile-tw-config && tailwind-config-viewer -c dist-tw-config/tailwind.config.js -o -p 6007",
     "types": "tsc --noEmit",
-    "types:watch": "tsc --noEmit --watch",
-    "lint": "eslint --max-warnings=0 \"src/**/*.{js,ts,tsx}\""
+    "types:watch": "tsc --noEmit --watch"
   },
   "dependencies": {
     "@emotion/react": "^11",
@@ -21,11 +30,16 @@
     "@mui/material": "^6",
     "@mui/x-charts": "^8.24.0",
     "@sentry/nextjs": "^10.32.1",
+    "@slack/web-api": "^7.14.1",
     "classnames": "^2.5.1",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
     "next": "^16.1.1",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
-    "recharts": "^3.6.0"
+    "recharts": "^3.6.0",
+    "winston": "^3.19.0",
+    "winston-transport": "^4.9.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.18",
@@ -33,6 +47,7 @@
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.1",
     "@testing-library/user-event": "^14.6.1",
+    "@types/express": "^5.0.6",
     "@types/node": "^20.14.10",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
@@ -45,8 +60,10 @@
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.0.1",
+    "nodemon": "^3.1.14",
     "postcss": "^8.4.38",
     "tailwindcss": "^4.1.18",
+    "ts-node": "^10.9.2",
     "typescript": "^5.5.3"
   }
 }

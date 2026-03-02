@@ -1,0 +1,16 @@
+{
+  "verbose": true,
+  "ignore": ["node_modules", ".next"],
+  "watch": [
+    "dev.env",
+    "package.json",
+    "next.config.js",
+    "src/server/",
+    ".scripts/"
+  ],
+  "env": {
+    "NODE_ENV": "development"
+  },
+  "ext": "js json ts tsx env",
+  "exec": "yarn start:node"
+}
